@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { MODALIDADES, formatearFecha, type Oportunidad } from "@/lib/datos";
-import type { ResultadoMatch } from "@/lib/match";
+import { PESOS, PUNTAJE_MINIMO, type ResultadoMatch } from "@/lib/match";
 import { DistintivoTipo, VISUAL_TIPO } from "./tipos";
 import { IconoCircuitoRoto, IconoEngranaje } from "./iconos";
 import { AVISOS } from "@/contenido/avisos";
@@ -51,6 +51,44 @@ export function Razones({ resultado, titulo = false }: { resultado: ResultadoMat
         ))}
       </ul>
     </div>
+  );
+}
+
+const COMPONENTES_AFINIDAD = [
+  { clave: "intereses", nombre: "Intereses en común" },
+  { clave: "habilidades", nombre: "Habilidades pedidas" },
+  { clave: "disponibilidad", nombre: "Horario compatible" },
+  { clave: "contexto", nombre: "Programa y semestre" },
+] as const;
+
+/** Cómo se calculó la afinidad: cada componente con su peso (ver src/lib/match.ts y docs/roles-y-permisos.md). */
+export function DesgloseAfinidad({ resultado }: { resultado: ResultadoMatch }) {
+  return (
+    <details className="group rounded-xl border border-linea px-3 py-2.5 text-[13px]">
+      <summary className="cursor-pointer list-none font-medium text-tinta">
+        ¿Cómo se calcula? <span className="text-gris group-open:hidden">Ver detalle</span>
+      </summary>
+      <ul className="mt-3 space-y-2.5">
+        {COMPONENTES_AFINIDAD.map(({ clave, nombre }) => {
+          const valor = resultado.desglose[clave];
+          const peso = PESOS[clave];
+          return (
+            <li key={clave}>
+              <div className="flex justify-between gap-2">
+                <span>{nombre} <span className="text-gris">· pesa {Math.round(peso * 100)} %</span></span>
+                <span className="font-mono">+{Math.round(valor * peso * 100)}</span>
+              </div>
+              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-azul-50">
+                <div className="h-full rounded-full bg-azul" style={{ width: `${Math.round(valor * 100)}%` }} />
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-3 text-xs text-gris">
+        La suma da tu afinidad ({resultado.puntaje} %). Sugerimos lo que pasa de {PUNTAJE_MINIMO} %. Si la convocatoria no pide habilidades u horario, ese componente cuenta completo.
+      </p>
+    </details>
   );
 }
 

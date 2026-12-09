@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { crearClienteServidor } from "@/lib/supabase/server";
-import { PROGRAMAS, listarEtiquetas, listarOportunidades, obtenerPerfil, tiposPublicables, usuarioActual } from "@/lib/datos";
+import { PROGRAMAS, TIPOS, listarEtiquetas, listarOportunidades, obtenerPerfil, usuarioActual } from "@/lib/datos";
+import { ROLES, rolActual } from "@/lib/roles";
+import { formatearMomento, historialDePermisos, textoEventoPermiso } from "@/lib/historial";
 import { progresoPerfil } from "@/lib/progreso";
 import { EstadoVacio, MarcaBorrador, Seccion, estiloBoton, estiloBotonSecundario, estiloCampo } from "@/components/ui";
 import { SelectorEtiquetas, SelectorFranjas } from "@/components/selectores";
@@ -17,16 +19,19 @@ function iniciales(nombre: string) {
 export default async function MiPerfil() {
   const db = await crearClienteServidor();
   const user = await usuarioActual(db);
-  const [perfil, etiquetas, oportunidades, contacto, consentimiento, permiso] = await Promise.all([
+  const [perfil, etiquetas, oportunidades, contacto, consentimiento, rol, permisos] = await Promise.all([
     obtenerPerfil(db, user.id),
     listarEtiquetas(db),
     listarOportunidades(db),
     db.from("contacto").select("correo").eq("perfil_id", user.id).maybeSingle(),
     db.from("consentimiento").select("aviso_version, aceptado_en").eq("usuario_id", user.id).order("aceptado_en", { ascending: false }).limit(1).maybeSingle(),
-    tiposPublicables(db, user.id),
+    rolActual(db, user.id),
+    historialDePermisos(db, user.id, 5),
   ]);
   if (!perfil) return <EstadoVacio titulo="Aún no tienes perfil" />;
 
+  // La administración (Facultad) no busca convocatorias: su perfil solo muestra datos básicos.
+  const esAdmin = rol.rol === "admin";
   const progreso = progresoPerfil(perfil);
   const misOportunidades = oportunidades.filter((o) => o.creador === user.id);
 
@@ -41,7 +46,7 @@ export default async function MiPerfil() {
           </div>
         </header>
 
-        <section aria-labelledby="progreso" className="rounded-2xl border border-linea bg-white p-5">
+        {!esAdmin && <section aria-labelledby="progreso" className="rounded-2xl border border-linea bg-white p-5">
           <div className="flex items-baseline justify-between">
             <h2 id="progreso" className="font-semibold">Tu perfil está al <span className="font-mono">{progreso.porcentaje} %</span></h2>
             <span className="text-xs text-gris">{progreso.hechos} de {progreso.total} pasos</span>
@@ -59,7 +64,7 @@ export default async function MiPerfil() {
               </li>
             ))}
           </ul>
-        </section>
+        </section>}
 
         <form action={guardarPerfil} className="space-y-6">
           <Seccion titulo="Datos básicos">
@@ -95,15 +100,19 @@ export default async function MiPerfil() {
             </p>
           </Seccion>
 
-          <Seccion titulo="Intereses">
-            <SelectorEtiquetas nombre="intereses" etiquetas={etiquetas} seleccionadas={perfil.intereses} />
-          </Seccion>
-          <Seccion titulo="Habilidades">
-            <SelectorEtiquetas nombre="habilidades" etiquetas={etiquetas} seleccionadas={perfil.habilidades} />
-          </Seccion>
-          <Seccion titulo="Disponibilidad">
-            <div className="overflow-x-auto"><SelectorFranjas nombre="franjas" seleccionadas={perfil.franjas} /></div>
-          </Seccion>
+          {!esAdmin && (
+            <>
+              <Seccion titulo="Intereses">
+                <SelectorEtiquetas nombre="intereses" etiquetas={etiquetas} seleccionadas={perfil.intereses} />
+              </Seccion>
+              <Seccion titulo="Habilidades">
+                <SelectorEtiquetas nombre="habilidades" etiquetas={etiquetas} seleccionadas={perfil.habilidades} />
+              </Seccion>
+              <Seccion titulo="Disponibilidad">
+                <div className="overflow-x-auto"><SelectorFranjas nombre="franjas" seleccionadas={perfil.franjas} /></div>
+              </Seccion>
+            </>
+          )}
 
           <div className="sticky bottom-20 z-10 flex justify-end lg:bottom-6">
             <button className={`${estiloBoton} w-full shadow-[0_10px_24px_-10px_rgba(43,93,168,.8)] sm:w-auto`}>Guardar cambios</button>
@@ -112,17 +121,42 @@ export default async function MiPerfil() {
       </div>
 
       <div className="space-y-6 lg:col-span-2">
-        <Seccion titulo="Guardadas">
-          <Guardadas />
+        <Seccion titulo="Tu rol">
+          <span className={`inline-block rounded-md px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${esAdmin ? "bg-tinta text-white" : rol.rol === "publicador" ? "bg-amarillo text-tinta" : "bg-azul-50 text-azul-oscuro"}`}>
+            {ROLES[rol.rol].nombre}
+          </span>
+          <p className="mt-2 text-sm text-gris">{ROLES[rol.rol].descripcion}</p>
+          {rol.rol === "publicador" && (
+            <p className="mt-2 text-sm">Publicas como <strong className="font-medium">{rol.organizacion}</strong>: {rol.tipos.map((t) => TIPOS[t]).join(", ")}.</p>
+          )}
+          {esAdmin && <p className="mt-2 text-sm">Cargo: <strong className="font-medium">{rol.cargo}</strong></p>}
+          <ul className="mt-3 space-y-1.5 text-sm">
+            {ROLES[rol.rol].puede.map((p) => (
+              <li key={p} className="flex gap-2"><span className="mt-0.5 text-exito"><IconoCheck tam={14} /></span>{p}</li>
+            ))}
+          </ul>
+          {permisos.length > 0 && (
+            <div className="mt-4 border-t border-linea pt-3">
+              <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-gris">Cambios en tu permiso</p>
+              <ul className="space-y-1.5 text-xs">
+                {permisos.map((e) => (
+                  <li key={e.id}>{textoEventoPermiso(e)} <span className="text-gris">· {formatearMomento(e.fecha)}</span></li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {esAdmin && (
+            <Link href="/admin" className={`${estiloBotonSecundario} mt-4`}>Ir al panel <IconoFlecha tam={14} /></Link>
+          )}
         </Seccion>
 
-        {permiso.admin && (
-          <Link href="/admin" className="presionable flex items-center justify-between rounded-2xl border border-azul bg-azul-50 p-4 text-sm font-semibold text-azul-oscuro">
-            Panel de administración <IconoFlecha tam={16} />
-          </Link>
+        {!esAdmin && (
+          <Seccion titulo="Guardadas">
+            <Guardadas />
+          </Seccion>
         )}
 
-        {permiso.tipos.length > 0 ? (
+        {rol.tipos.length > 0 ? (
         <Seccion titulo="Mis publicaciones" accion={<Link href="/oportunidades/nueva" className={estiloBotonSecundario}>Crear</Link>}>
           {misOportunidades.length === 0 && <p className="text-sm text-gris">Aún no has publicado nada.</p>}
           <ul className="space-y-3">
@@ -137,7 +171,7 @@ export default async function MiPerfil() {
         </Seccion>
         ) : (
           <Seccion titulo="Publicar">
-            <p className="text-sm text-gris">Publicar es solo para semilleros, proyectos y grupos autorizados por la Facultad.</p>
+            <p className="text-sm text-gris">Publicar es solo para semilleros, proyectos y grupos con permiso de la administración. Si lideras uno, pídelo y te respondemos aquí.</p>
             <Link href="/proponer?tipo=publicar" className={`${estiloBotonSecundario} mt-3`}>Pedir autorización</Link>
           </Seccion>
         )}

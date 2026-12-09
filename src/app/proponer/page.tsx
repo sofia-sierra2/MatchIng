@@ -1,4 +1,6 @@
+import { redirect } from "next/navigation";
 import { crearClienteServidor } from "@/lib/supabase/server";
+import { rolActual } from "@/lib/roles";
 import { formatearFecha, usuarioActual } from "@/lib/datos";
 import { ESTADOS_PROPUESTA, TIPOS_PROPUESTA, type TipoPropuesta } from "@/lib/propuestas";
 import { EncabezadoPagina, Seccion } from "@/components/ui";
@@ -8,6 +10,8 @@ export default async function Proponer({ searchParams }: { searchParams: Promise
   const { tipo } = await searchParams;
   const db = await crearClienteServidor();
   const user = await usuarioActual(db);
+  // La administración no propone: recibe y responde las propuestas.
+  if ((await rolActual(db, user.id)).rol === "admin") redirect("/admin/propuestas");
   const { data: mias } = await db
     .from("propuesta")
     .select("id, tipo, titulo, estado, creada")

@@ -7,6 +7,22 @@ import { autorizarPublicador, type EstadoAdmin } from "./acciones";
 
 const POR_DEFECTO: Tipo[] = ["equipo", "proyecto", "semillero"];
 
+/** Casillas de los tipos de oportunidad que una persona puede publicar. */
+export function SelectorTipos({ seleccionados = POR_DEFECTO }: { seleccionados?: Tipo[] }) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {(Object.keys(TIPOS) as Tipo[]).map((t) => (
+        <label key={t} className="cursor-pointer">
+          <input type="checkbox" name="tipos" value={t} defaultChecked={seleccionados.includes(t)} className="peer sr-only" />
+          <span className="inline-block rounded-lg border border-linea px-3 py-1.5 text-[13px] transition-colors duration-150 peer-checked:border-azul peer-checked:bg-azul peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">
+            {TIPOS[t]}
+          </span>
+        </label>
+      ))}
+    </div>
+  );
+}
+
 export function FormularioAutorizar() {
   const [estado, enviar, enviando] = useActionState<EstadoAdmin, FormData>(autorizarPublicador, {});
   return (
@@ -28,20 +44,12 @@ export function FormularioAutorizar() {
       </label>
       <fieldset>
         <legend className="mb-1.5 text-sm font-medium">Puede publicar</legend>
-        <div className="flex flex-wrap gap-2">
-          {(Object.keys(TIPOS) as Tipo[]).map((t) => (
-            <label key={t} className="cursor-pointer">
-              <input type="checkbox" name="tipos" value={t} defaultChecked={POR_DEFECTO.includes(t)} className="peer sr-only" />
-              <span className="inline-block rounded-lg border border-linea px-3 py-1.5 text-[13px] transition-colors duration-150 peer-checked:border-azul peer-checked:bg-azul peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">
-                {TIPOS[t]}
-              </span>
-            </label>
-          ))}
-        </div>
+        <SelectorTipos />
       </fieldset>
+      <p className="text-xs text-gris">Si la persona ya tenía permiso, se reemplaza por este.</p>
       {estado.error && <p role="alert" className="text-sm text-peligro">{estado.error}</p>}
       {estado.ok && <p role="status" className="text-sm text-exito">{estado.ok}</p>}
-      <button disabled={enviando} className={`${estiloBoton} w-full`}>{enviando ? "Autorizando…" : "Autorizar"}</button>
+      <button disabled={enviando} className={`${estiloBoton} w-full`}>{enviando ? "Autorizando…" : "Dar permiso"}</button>
     </form>
   );
 }

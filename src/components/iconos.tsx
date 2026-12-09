@@ -121,6 +121,18 @@ export const IconoEscudo = (p: P) => (
   <Base {...p}><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8.2-7.5 9.5-4.3-1.3-7.5-5-7.5-9.5V6z" /><path d="M8.8 12.2l2.2 2.2 4.2-4.4" /></Base>
 );
 
+export const IconoTablero = (p: P) => (
+  <Base {...p}><rect x="3.5" y="3.5" width="7" height="9" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="5" rx="1.5" /><rect x="13.5" y="11.5" width="7" height="9" rx="1.5" /><rect x="3.5" y="15.5" width="7" height="5" rx="1.5" /></Base>
+);
+
+export const IconoBuzon = (p: P) => (
+  <Base {...p}><path d="M3.5 13.5l2.5-8h12l2.5 8v5a1.5 1.5 0 01-1.5 1.5H5a1.5 1.5 0 01-1.5-1.5z" /><path d="M3.5 13.5h5l1.5 2.5h4l1.5-2.5h5" /></Base>
+);
+
+export const IconoHistorial = (p: P) => (
+  <Base {...p}><path d="M4 12a8 8 0 102.3-5.6" /><path d="M4 4v3.5h3.5" /><path d="M12 8v4.5l3 1.8" /></Base>
+);
+
 export const IconoSalir = (p: P) => (
   <Base {...p}><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 8l-4 4 4 4M6 12h10" /></Base>
 );

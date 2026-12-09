@@ -9,7 +9,8 @@ import { crearClienteServidor } from "@/lib/supabase/server";
 import { Navegacion } from "@/components/navegacion";
 import { salir } from "./entrar/acciones";
 import { modoDemo, sitioDemo } from "@/lib/acceso";
-import { tiposPublicables } from "@/lib/datos";
+import { ROLES, enlacesPara, etiquetaRol, huellaRol, rolActual } from "@/lib/roles";
+import { VigilanteRol } from "@/components/vigilante-rol";
 
 export const metadata: Metadata = {
   title: "MatchIng",
@@ -25,7 +26,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   } = await db.auth.getUser();
   // Sin perfil (primer ingreso, en /registro) todavía no se muestra la navegación.
   const { data: perfil } = user ? await db.from("perfil").select("id").eq("id", user.id).maybeSingle() : { data: null };
-  const puedePublicar = user && perfil ? (await tiposPublicables(db, user.id)).tipos.length > 0 : false;
+  // Cada rol tiene su propio menú (ver src/lib/roles.ts).
+  const info = user && perfil ? await rolActual(db, user.id) : null;
   const demo = modoDemo();
   const alto = demo ? "min-h-[calc(100dvh-28px)]" : "min-h-dvh";
 
@@ -42,9 +44,16 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
               : "Modo demo local con usuarios de prueba. No ingreses datos reales."}
           </div>
         )}
-        {user && perfil ? (
+        {info ? (
           <>
-            <Navegacion salir={salir} puedePublicar={puedePublicar} />
+            <Navegacion
+              salir={salir}
+              enlaces={enlacesPara(info.rol)}
+              rol={info.rol}
+              nombreRol={ROLES[info.rol].corto}
+              detalleRol={etiquetaRol(info)}
+            />
+            <VigilanteRol rol={info.rol} huella={huellaRol(info)} />
             <main id="contenido" className={`fondo-plano ${alto} pb-28 lg:pb-12 lg:pl-60`}>
               <div className="mx-auto max-w-5xl px-4 pt-6 sm:px-6 lg:pt-10">{children}</div>
             </main>

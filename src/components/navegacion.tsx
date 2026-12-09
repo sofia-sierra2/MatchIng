@@ -2,23 +2,41 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { IconoBrujula, IconoLista, IconoMas, IconoNodos, IconoPersona, IconoSalir } from "./iconos";
+import type { ComponentType } from "react";
+import {
+  IconoBrujula,
+  IconoBuzon,
+  IconoEscudo,
+  IconoHistorial,
+  IconoLista,
+  IconoMas,
+  IconoNodos,
+  IconoPersona,
+  IconoSalir,
+  IconoTablero,
+} from "./iconos";
+import type { ClaveIcono, Enlace, Rol } from "@/lib/roles";
 
-const enlaces = (puedePublicar: boolean) => [
-  { href: "/", etiqueta: "Descubrir", largo: "Descubrir", Icono: IconoBrujula },
-  { href: "/explorar", etiqueta: "Explorar", largo: "Explorar", Icono: IconoLista },
-  // Solo quien tiene autorización publica; los demás proponen ideas a la Facultad.
-  puedePublicar
-    ? { href: "/oportunidades/nueva", etiqueta: "Crear", largo: "Crear oportunidad", Icono: IconoMas, destacado: true }
-    : { href: "/proponer", etiqueta: "Proponer", largo: "Proponer una idea", Icono: IconoMas, destacado: true },
-  { href: "/conexiones", etiqueta: "Conexiones", largo: "Conexiones", Icono: IconoNodos },
-  { href: "/perfil", etiqueta: "Perfil", largo: "Perfil", Icono: IconoPersona },
-];
+const ICONOS: Record<ClaveIcono, ComponentType<{ tam?: number }>> = {
+  brujula: IconoBrujula,
+  lista: IconoLista,
+  mas: IconoMas,
+  nodos: IconoNodos,
+  persona: IconoPersona,
+  tablero: IconoTablero,
+  escudo: IconoEscudo,
+  buzon: IconoBuzon,
+  historial: IconoHistorial,
+};
 
-function activo(ruta: string, href: string) {
-  if (href === "/") return ruta === "/";
-  if (href === "/explorar") return ruta.startsWith("/explorar") || (ruta.startsWith("/oportunidades/") && !ruta.endsWith("/nueva"));
-  return ruta.startsWith(href);
+/** El enlace activo es el más específico que coincide con la ruta. */
+function hrefActivo(ruta: string, enlaces: Enlace[]) {
+  const candidatos = enlaces.map((e) => e.href).filter((href) => {
+    if (href === "/") return ruta === "/";
+    if (href === "/explorar") return ruta.startsWith("/explorar") || (ruta.startsWith("/oportunidades/") && !ruta.endsWith("/nueva"));
+    return ruta === href || ruta.startsWith(href + "/");
+  });
+  return candidatos.sort((a, b) => b.length - a.length)[0];
 }
 
 export function Logo() {
@@ -30,18 +48,42 @@ export function Logo() {
   );
 }
 
-/** Barra lateral en escritorio (≥ 1024 px) y barra inferior en el celular. */
-export function Navegacion({ salir, puedePublicar }: { salir: () => Promise<void>; puedePublicar: boolean }) {
+const COLOR_ROL: Record<Rol, string> = {
+  admin: "bg-tinta text-white",
+  publicador: "bg-amarillo text-tinta",
+  estudiante: "bg-azul-50 text-azul-oscuro",
+};
+
+/** Barra lateral en escritorio (≥ 1024 px) y barra inferior en el celular. Cada rol ve su propio menú. */
+export function Navegacion({
+  salir,
+  enlaces,
+  rol,
+  nombreRol,
+  detalleRol,
+}: {
+  salir: () => Promise<void>;
+  enlaces: Enlace[];
+  rol: Rol;
+  nombreRol: string;
+  detalleRol: string;
+}) {
   const ruta = usePathname();
-  const ENLACES = enlaces(puedePublicar);
+  const activo = hrefActivo(ruta, enlaces);
+  const movil = enlaces.filter((e) => e.movil);
 
   return (
     <>
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-linea bg-white px-4 py-6 lg:flex">
-        <Link href="/" className="mb-8 px-3"><Logo /></Link>
+        <Link href={rol === "admin" ? "/admin" : "/"} className="mb-4 px-3"><Logo /></Link>
+        <div className="mb-6 px-3">
+          <span className={`inline-block rounded-md px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${COLOR_ROL[rol]}`}>{nombreRol}</span>
+          {detalleRol !== nombreRol && <p className="mt-1 truncate text-xs text-gris" title={detalleRol}>{detalleRol}</p>}
+        </div>
         <nav aria-label="Principal" className="flex flex-1 flex-col gap-1">
-          {ENLACES.map(({ href, largo, Icono, destacado }) => {
-            const es = activo(ruta, href);
+          {enlaces.map(({ href, largo, icono, destacado }) => {
+            const es = activo === href;
+            const Icono = ICONOS[icono];
             return (
               <Link
                 key={href}
@@ -71,8 +113,9 @@ export function Navegacion({ salir, puedePublicar }: { salir: () => Promise<void
         className="fixed inset-x-0 bottom-0 z-30 border-t border-linea bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
       >
         <ul className="mx-auto grid max-w-md grid-cols-5">
-          {ENLACES.map(({ href, etiqueta, Icono, destacado }) => {
-            const es = activo(ruta, href);
+          {movil.map(({ href, etiqueta, icono, destacado }) => {
+            const es = activo === href;
+            const Icono = ICONOS[icono];
             return (
               <li key={href}>
                 <Link

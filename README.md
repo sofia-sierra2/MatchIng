@@ -102,6 +102,10 @@ npm run test:integracion  # dos usuarios reales contra Supabase local: entran co
 npm run typecheck && npm run lint
 ```
 
+## Roles
+
+Tres roles con interfaces distintas: **estudiante**, **estudiante con permiso para publicar** y **administración general** (Facultad), que da y quita los permisos. Todo está en [docs/roles-y-permisos.md](docs/roles-y-permisos.md), con la demostración paso a paso.
+
 ## Estructura
 
 | Ruta | Qué es |
@@ -111,6 +115,8 @@ npm run typecheck && npm run lint
 | `supabase/tests/rls.test.sql` | Pruebas de acceso: contacto solo tras aceptación, nadie edita lo ajeno, etc. |
 | `supabase/tests/publicadores.test.sql` | Publicar solo con autorización, postulaciones completas, hojas de vida y propuestas |
 | `supabase/tests/acceso.test.sql` | Dominio institucional, límite de intentos y aislamiento entre usuarios al publicar, solicitar, aceptar y eliminar la cuenta |
+| `supabase/tests/roles.test.sql` | Roles, historial de postulaciones y permisos, moderación y resumen de la administración |
+| `docs/roles-y-permisos.md` | **Roles, qué ve cada uno, quién cambia cada estado y demo de dar o quitar permisos** |
 | `pruebas/` | Prueba de punta a punta con dos sesiones reales |
 | `supabase/templates/enlace.html` | Correo del enlace (español) |
 | `scripts/seed.ts` | Datos falsos (solo corre contra Supabase local) |

@@ -20,6 +20,11 @@ import { EstadoSolicitud, type EstadoSol } from "@/components/estado-solicitud";
 import { formatearBloque } from "@/lib/horario";
 import { FormularioPostulacion } from "@/components/postulacion";
 import { cambiarEstadoOportunidad, responderSolicitud } from "../acciones";
+import { moderarOportunidad } from "@/app/admin/acciones";
+import { LineaTiempo } from "@/components/historial";
+import { DesgloseAfinidad } from "@/components/ui";
+import { historialDeSolicitudes } from "@/lib/historial";
+import { rolActual } from "@/lib/roles";
 
 type SolicitudFila = {
   id: string;
@@ -43,6 +48,8 @@ export default async function Detalle({ params }: { params: Promise<{ id: string
   if (!op) notFound();
 
   const esCreador = op.creador === user.id;
+  const { rol } = await rolActual(db, user.id);
+  const esModerador = rol === "admin" && !esCreador;
   const { data } = await db
     .from("solicitud")
     .select("id, solicitante, mensaje, nombre_completo, correo_contacto, telefono, semestre, hoja_vida, estado, creada, perfil:perfil!solicitud_solicitante_fkey(nombre, programa, semestre)")
@@ -61,8 +68,12 @@ export default async function Detalle({ params }: { params: Promise<{ id: string
   const { data: contactos } = await db.from("contacto").select("perfil_id, correo");
   const correo = new Map((contactos ?? []).map((c) => [c.perfil_id, c.correo]));
 
+  const historial = await historialDeSolicitudes(db, solicitudes.map((s) => s.id));
+  const { data: resumen } = esModerador ? await db.rpc("resumen_administracion") : { data: null };
+  const totalPostulaciones = ((resumen ?? {}) as { postulaciones_por_oportunidad?: Record<string, number> }).postulaciones_por_oportunidad?.[op.id] ?? 0;
+
   const yo = await obtenerPerfil(db, user.id);
-  const miMatch = !esCreador && yo ? calcularMatch(yo, op) : null;
+  const miMatch = !esCreador && !esModerador && yo ? calcularMatch(yo, op) : null;
   const personas = esCreador
     ? sugerirPersonas(op, await listarPerfiles(db))
         .filter((s) => !solicitudes.some((x) => x.solicitante === s.item.id))
@@ -184,6 +195,7 @@ export default async function Detalle({ params }: { params: Promise<{ id: string
                       <a className="font-medium text-azul underline" href={enlaceHoja.get(s.hoja_vida)} target="_blank" rel="noopener noreferrer">Ver hoja de vida (PDF)</a>
                     )}
                   </div>
+                  <LineaTiempo eventos={historial.get(s.id) ?? []} />
                 </li>
               ))}
             </ul>
@@ -192,12 +204,25 @@ export default async function Detalle({ params }: { params: Promise<{ id: string
       </div>
 
       <aside className="space-y-6 lg:pt-9">
-        {!esCreador && (
+        {esModerador && (
+          <Seccion titulo="Moderación">
+            <p className="text-sm text-gris">
+              Como administración puedes cerrar o reabrir esta convocatoria. No ves los datos de contacto de las postulaciones: eso solo lo ve quien la publicó.
+            </p>
+            <p className="mt-3 text-sm"><span className="font-mono font-semibold">{totalPostulaciones}</span> postulaciones recibidas</p>
+            <form action={moderarOportunidad.bind(null, op.id, op.estado === "abierta" ? "cerrada" : "abierta")} className="mt-3">
+              <button className={estiloBotonSecundario}>{op.estado === "abierta" ? "Cerrar convocatoria" : "Reabrir convocatoria"}</button>
+            </form>
+          </Seccion>
+        )}
+
+        {!esCreador && !esModerador && (
           <Seccion titulo={mia ? "Tu postulación" : "Postúlate"}>
             {miMatch && (
               <div className="mb-4 space-y-3">
                 <Puntaje valor={miMatch.puntaje} />
                 <Razones resultado={miMatch} titulo />
+                <DesgloseAfinidad resultado={miMatch} />
               </div>
             )}
             {mia ? (
@@ -211,6 +236,7 @@ export default async function Detalle({ params }: { params: Promise<{ id: string
                     <button className={estiloBotonSecundario}>Cancelar postulación</button>
                   </form>
                 )}
+                <LineaTiempo eventos={historial.get(mia.id) ?? []} />
               </div>
             ) : abierta && yo ? (
               <div id="postular">

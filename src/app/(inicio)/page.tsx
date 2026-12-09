@@ -9,6 +9,7 @@ import { PilaDescubrir } from "../descubrir/pila";
 import type { Tarjeta } from "../descubrir/tipos";
 
 import { COOKIE_ONBOARDING } from "@/lib/onboarding";
+import { INICIO, rolActual } from "@/lib/roles";
 
 function meta(op: Oportunidad) {
   return [MODALIDADES[op.modalidad], `Cierra ${formatearFecha(op.fechaCierre)}`, op.cupos ? `${op.cupos} cupos` : null]
@@ -24,10 +25,12 @@ function requisitos(op: Oportunidad) {
 }
 
 export default async function Descubrir() {
-  if (!(await cookies()).get(COOKIE_ONBOARDING)) redirect("/bienvenida");
-
   const db = await crearClienteServidor();
   const user = await usuarioActual(db);
+  // Descubrir es para estudiantes; la administración empieza en su panel.
+  if ((await rolActual(db, user.id)).rol === "admin") redirect(INICIO.admin);
+  if (!(await cookies()).get(COOKIE_ONBOARDING)) redirect("/bienvenida");
+
   const [perfil, oportunidades, descartadas, misSolicitudes, contacto] = await Promise.all([
     obtenerPerfil(db, user.id),
     listarOportunidades(db),
