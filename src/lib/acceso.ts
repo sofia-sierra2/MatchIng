@@ -5,15 +5,34 @@
  */
 export const DOMINIO_INSTITUCIONAL = "javeriana.edu.co";
 
+/**
+ * Limpia lo que se pega por error al copiar un correo: espacios al inicio y al final,
+ * espacios invisibles (de ancho cero, no separables) y mayúsculas. NFKC convierte
+ * letras «disfrazadas» (p. ej. ａ de ancho completo) en su forma normal.
+ */
 export function normalizarCorreo(correo: string) {
-  return correo.trim().toLowerCase();
+  return correo
+    .normalize("NFKC")
+    .replace(/[\u200B-\u200D\u2060\uFEFF\u00A0]/g, "")
+    .trim()
+    .toLowerCase();
 }
 
-/** Exactamente usuario@javeriana.edu.co: sin subdominios ni sufijos. */
+/** Antes de la @: letras, números y . _ + -, sin empezar ni terminar en punto ni repetir puntos. */
+const USUARIO_VALIDO = /^[a-z0-9]([a-z0-9._+-]*[a-z0-9])?$/;
+
+/**
+ * Exactamente usuario@javeriana.edu.co: sin subdominios ni sufijos, con caracteres
+ * válidos y los largos máximos del estándar (64 antes de la @, 254 en total).
+ * La base de datos repite la misma regla en correo_permitido().
+ */
 export function esCorreoInstitucional(correo: string) {
   const c = normalizarCorreo(correo);
+  if (c.length > 254) return false;
   const partes = c.split("@");
-  return partes.length === 2 && /^[^\s@]+$/.test(partes[0]) && partes[1] === DOMINIO_INSTITUCIONAL;
+  if (partes.length !== 2) return false;
+  const [usuario, dominio] = partes;
+  return usuario.length <= 64 && USUARIO_VALIDO.test(usuario) && !usuario.includes("..") && dominio === DOMINIO_INSTITUCIONAL;
 }
 
 export function esSupabaseLocal(url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "") {

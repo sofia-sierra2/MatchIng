@@ -45,6 +45,8 @@ export async function pedirEnlace(_previo: EstadoEntrar, formData: FormData): Pr
   return { paso: "codigo", correo };
 }
 
+const BLOQUEADO = "Escribiste demasiados códigos equivocados. Por seguridad, espera 15 minutos y pide un enlace nuevo.";
+
 /** Paso 2 (opcional): escribir el código de 6 dígitos del mismo correo. */
 export async function verificarCodigo(_previo: EstadoEntrar, formData: FormData): Promise<EstadoEntrar> {
   if (sitioDemo()) return { paso: "correo", error: APAGADO_EN_DEMO };
@@ -53,9 +55,21 @@ export async function verificarCodigo(_previo: EstadoEntrar, formData: FormData)
   if (!esCorreoInstitucional(correo) || codigo.length !== 6) {
     return { paso: "codigo", correo, error: "Escribe los 6 dígitos del código que llegó a tu correo." };
   }
+  // Límite contra fuerza bruta: 5 códigos equivocados por correo en 15 minutos.
+  const servicio = crearClienteServicio();
+  const { data: bloqueado, error: errorLimite } = await servicio.rpc("codigo_bloqueado", { correo });
+  if (errorLimite) return { paso: "codigo", correo, error: "No pudimos verificar el límite de intentos. Intenta de nuevo." };
+  if (bloqueado) return { paso: "codigo", correo, error: BLOQUEADO };
+
   const db = await crearClienteServidor();
   const { data, error } = await db.auth.verifyOtp({ email: correo, token: codigo, type: "email" });
-  if (error || !data.user) return { paso: "codigo", correo, error: "El código no es válido o ya venció. Pide un enlace nuevo." };
+  if (error || !data.user) {
+    const { data: quedan } = await servicio.rpc("registrar_fallo_codigo", { correo });
+    if (quedan === 0) return { paso: "codigo", correo, error: BLOQUEADO };
+    const resto = typeof quedan === "number" ? ` Te quedan ${quedan} ${quedan === 1 ? "intento" : "intentos"}.` : "";
+    return { paso: "codigo", correo, error: `El código no es válido o ya venció.${resto}` };
+  }
+  await servicio.rpc("limpiar_fallos_codigo", { correo });
   // Se decide aquí y no solo en el middleware: tras una server action, la redirección del
   // middleware muestra /registro pero deja "/" en la barra de direcciones.
   const { data: perfil } = await db.from("perfil").select("id").eq("id", data.user.id).maybeSingle();

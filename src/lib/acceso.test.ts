@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { esCorreoInstitucional, modoDemo, sitioDemo } from "./acceso";
+import { esCorreoInstitucional, modoDemo, normalizarCorreo, sitioDemo } from "./acceso";
 
 describe("esCorreoInstitucional", () => {
   it("acepta el correo institucional sin importar mayúsculas ni espacios", () => {
@@ -17,9 +17,21 @@ describe("esCorreoInstitucional", () => {
       "a@b@javeriana.edu.co",
       "@javeriana.edu.co",
       "con espacio@javeriana.edu.co",
+      ".ana@javeriana.edu.co",
+      "ana.@javeriana.edu.co",
+      "ana..perez@javeriana.edu.co",
+      "ana'--@javeriana.edu.co",
+      'ana"<script>@javeriana.edu.co',
+      "a".repeat(65) + "@javeriana.edu.co",
     ]) {
       expect(esCorreoInstitucional(correo), correo).toBe(false);
     }
+  });
+
+  it("limpia espacios invisibles y caracteres de ancho completo al copiar y pegar", () => {
+    expect(esCorreoInstitucional("\u200Bana.perez@javeriana.edu.co\u00A0")).toBe(true);
+    expect(normalizarCorreo("  ＡＮＡ@javeriana.edu.co ")).toBe("ana@javeriana.edu.co");
+    expect(esCorreoInstitucional("ana_perez-2+x@javeriana.edu.co")).toBe(true);
   });
 });
 
