@@ -37,7 +37,7 @@ export function FormularioPostulacion({
   }, [estado.ok, alEnviar]);
 
   if (estado.ok && !alEnviar) {
-    return <p role="status" className="rounded-xl bg-azul-50 p-3 text-sm">Listo, enviaste tu postulación. Te avisaremos cuando te respondan.</p>;
+    return <p role="status" className="rounded-xl bg-morado-50 p-3 text-sm">Listo, enviaste tu postulación. Te avisaremos cuando te respondan.</p>;
   }
 
   return (
@@ -75,7 +75,7 @@ export function FormularioPostulacion({
         <span className="text-sm font-medium">Hoja de vida (PDF, máx. 5 MB){pideHojaVida ? "" : " · opcional"}</span>
         <input
           name="hoja_vida" type="file" accept="application/pdf" required={pideHojaVida}
-          className="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-azul-50 file:px-3 file:py-2 file:font-medium file:text-azul"
+          className="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-morado-50 file:px-3 file:py-2 file:font-medium file:text-morado"
         />
       </label>
 

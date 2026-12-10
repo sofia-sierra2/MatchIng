@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description: "Conecta con compañeros, proyectos, semilleros y oportunidades de Ingeniería Javeriana.",
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#221d52", width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const db = await crearClienteServidor();
@@ -54,7 +54,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
               detalleRol={etiquetaRol(info)}
             />
             <VigilanteRol rol={info.rol} huella={huellaRol(info)} />
-            <main id="contenido" className={`fondo-plano ${alto} pb-28 lg:pb-12 lg:pl-60`}>
+            <main id="contenido" className={`fondo-plano ${alto} pb-12 lg:pl-60`}>
               <div className="mx-auto max-w-5xl px-4 pt-6 sm:px-6 lg:pt-10">{children}</div>
             </main>
           </>

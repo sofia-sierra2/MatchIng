@@ -23,7 +23,7 @@ function Cifra({ valor, etiqueta, href }: { valor: number; etiqueta: string; hre
     </>
   );
   const clase = "block rounded-2xl border border-linea bg-white p-4";
-  return href ? <Link href={href} className={`presionable ${clase} hover:border-azul/40`}>{contenido}</Link> : <div className={clase}>{contenido}</div>;
+  return href ? <Link href={href} className={`presionable ${clase} hover:border-morado/40`}>{contenido}</Link> : <div className={clase}>{contenido}</div>;
 }
 
 export default async function ResumenAdmin() {
@@ -64,8 +64,8 @@ export default async function ResumenAdmin() {
               return (
                 <li key={e}>
                   <div className="flex justify-between"><span className="capitalize">{e}s</span><span className="font-mono">{n}</span></div>
-                  <div className="mt-1 h-2 overflow-hidden rounded-full bg-azul-50">
-                    <div className="h-full rounded-full bg-azul" style={{ width: `${totalPost ? (n / totalPost) * 100 : 0}%` }} />
+                  <div className="mt-1 h-2 overflow-hidden rounded-full bg-morado-50">
+                    <div className="h-full rounded-full bg-morado" style={{ width: `${totalPost ? (n / totalPost) * 100 : 0}%` }} />
                   </div>
                 </li>
               );

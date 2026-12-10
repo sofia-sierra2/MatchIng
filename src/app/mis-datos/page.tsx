@@ -28,7 +28,7 @@ export default async function MisDatos() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <Link href="/perfil#tus-datos" className="inline-flex items-center gap-1.5 text-sm font-medium text-azul hover:underline"><IconoAtras tam={16} /> Volver al perfil</Link>
+      <Link href="/perfil#tus-datos" className="inline-flex items-center gap-1.5 text-sm font-medium text-morado hover:underline"><IconoAtras tam={16} /> Volver al perfil</Link>
       <EncabezadoPagina titulo="Mis datos" descripcion="Todo lo que MatchIng guarda sobre ti. Puedes corregirlo desde tu perfil." accion={<MarcaBorrador />} />
 
       <Seccion titulo="Perfil">

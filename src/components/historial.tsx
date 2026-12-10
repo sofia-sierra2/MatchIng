@@ -12,7 +12,7 @@ export function LineaTiempo({ eventos }: { eventos: EventoSolicitud[] }) {
       <ol className="mt-2 space-y-1.5 border-l border-linea pl-3">
         {eventos.map((e) => (
           <li key={e.id} className="relative">
-            <span aria-hidden="true" className="absolute -left-[16.5px] top-1 size-2 rounded-full bg-azul" />
+            <span aria-hidden="true" className="absolute -left-[16.5px] top-1 size-2 rounded-full bg-morado" />
             <span className="text-tinta">{textoEventoSolicitud(e)}</span> <span className="text-gris">· {formatearMomento(e.fecha)}</span>
           </li>
         ))}

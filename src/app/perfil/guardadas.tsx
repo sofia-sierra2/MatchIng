@@ -19,7 +19,7 @@ export function Guardadas() {
         <li key={t.clave} className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <DistintivoTipo tipo={t.tipo} />
-            <Link href={t.href} className="mt-0.5 block text-sm font-medium hover:text-azul">{t.titulo}</Link>
+            <Link href={t.href} className="mt-0.5 block text-sm font-medium hover:text-morado">{t.titulo}</Link>
           </div>
           <button
             onClick={() => { quitar(CLAVES.guardadas, t.clave); setLista((l) => (l ?? []).filter((x) => x.clave !== t.clave)); }}

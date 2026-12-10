@@ -84,11 +84,11 @@ export default async function Detalle({ params }: { params: Promise<{ id: string
   return (
     <div className="grid gap-6 lg:grid-cols-3">
       <div className="space-y-6 lg:col-span-2">
-        <Link href="/explorar" className="inline-flex items-center gap-1.5 text-sm font-medium text-azul hover:underline">
+        <Link href="/explorar" className="inline-flex items-center gap-1.5 text-sm font-medium text-morado hover:underline">
           <IconoAtras tam={16} /> Volver a explorar
         </Link>
 
-        <article className="overflow-hidden rounded-2xl border border-linea bg-white shadow-[0_1px_2px_rgba(20,33,61,.05)]">
+        <article className="overflow-hidden rounded-2xl border border-linea bg-white shadow-[0_1px_2px_rgba(34,29,82,.05)]">
           <div className="relative overflow-hidden p-6 text-white" style={{ background: color }}>
             <TrazoCircuito tam={200} className="absolute -right-6 -top-6 opacity-20" />
             <span className="relative inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider"><Icono tam={18} /> {etiqueta}</span>
@@ -120,7 +120,7 @@ export default async function Detalle({ params }: { params: Promise<{ id: string
                 <h2 className="mt-6 font-semibold">Requisitos</h2>
                 <ul className="mt-2 space-y-1.5 text-[15px] text-tinta/90">
                   {op.requisitos.map((r) => (
-                    <li key={r} className="flex gap-2"><span aria-hidden="true" className="mt-[9px] size-1.5 shrink-0 rounded-full bg-azul" />{r}</li>
+                    <li key={r} className="flex gap-2"><span aria-hidden="true" className="mt-[9px] size-1.5 shrink-0 rounded-full bg-morado" />{r}</li>
                   ))}
                 </ul>
               </>
@@ -147,7 +147,7 @@ export default async function Detalle({ params }: { params: Promise<{ id: string
               </>
             )}
             {op.enlaceExterno && (
-              <a href={op.enlaceExterno} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-azul underline">
+              <a href={op.enlaceExterno} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-morado underline">
                 Más información en el sitio externo <IconoFlecha tam={14} />
               </a>
             )}
@@ -187,12 +187,12 @@ export default async function Detalle({ params }: { params: Promise<{ id: string
                       <EstadoSolicitud estado={s.estado} />
                     )}
                   </div>
-                  {s.mensaje && <p className="mt-2 rounded-xl bg-azul-50/60 px-3 py-2 text-sm text-tinta">“{s.mensaje}”</p>}
+                  {s.mensaje && <p className="mt-2 rounded-xl bg-morado-50/60 px-3 py-2 text-sm text-tinta">“{s.mensaje}”</p>}
                   <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                    {s.correo_contacto && <a className="font-medium text-azul underline" href={`mailto:${s.correo_contacto}`}>{s.correo_contacto}</a>}
-                    {s.telefono && <a className="font-medium text-azul underline" href={`tel:${s.telefono.replace(/ /g, "")}`}>{s.telefono}</a>}
+                    {s.correo_contacto && <a className="font-medium text-morado underline" href={`mailto:${s.correo_contacto}`}>{s.correo_contacto}</a>}
+                    {s.telefono && <a className="font-medium text-morado underline" href={`tel:${s.telefono.replace(/ /g, "")}`}>{s.telefono}</a>}
                     {s.hoja_vida && enlaceHoja.get(s.hoja_vida) && (
-                      <a className="font-medium text-azul underline" href={enlaceHoja.get(s.hoja_vida)} target="_blank" rel="noopener noreferrer">Ver hoja de vida (PDF)</a>
+                      <a className="font-medium text-morado underline" href={enlaceHoja.get(s.hoja_vida)} target="_blank" rel="noopener noreferrer">Ver hoja de vida (PDF)</a>
                     )}
                   </div>
                   <LineaTiempo eventos={historial.get(s.id) ?? []} />
@@ -229,7 +229,7 @@ export default async function Detalle({ params }: { params: Promise<{ id: string
               <div className="space-y-3 text-sm">
                 <p className="flex items-center gap-2">Tu postulación: <EstadoSolicitud estado={mia.estado} /></p>
                 {mia.estado === "aceptada" && correo.get(op.creador) && (
-                  <p>Contacto: <a className="font-medium text-azul underline" href={`mailto:${correo.get(op.creador)}`}>{correo.get(op.creador)}</a></p>
+                  <p>Contacto: <a className="font-medium text-morado underline" href={`mailto:${correo.get(op.creador)}`}>{correo.get(op.creador)}</a></p>
                 )}
                 {mia.estado === "pendiente" && (
                   <form action={responderSolicitud.bind(null, mia.id, op.id, "cancelada")}>

@@ -15,7 +15,7 @@ export default async function Registro() {
     .maybeSingle();
 
   return (
-    <form action={completarRegistro} className="mx-auto max-w-md space-y-4 rounded-3xl border border-linea bg-white p-8 shadow-[0_20px_50px_-24px_rgba(20,33,61,.35)]">
+    <form action={completarRegistro} className="mx-auto max-w-md space-y-4 rounded-3xl border border-linea bg-white p-8 shadow-[0_20px_50px_-24px_rgba(34,29,82,.35)]">
       <h1 className="text-xl font-bold">Crea tu perfil</h1>
       <p className="text-sm text-gris">Entraste como <strong>{user.email}</strong>.</p>
 
@@ -41,9 +41,9 @@ export default async function Registro() {
       )}
       <input type="hidden" name="aviso_version" value={aviso?.version ?? ""} />
       <label className="flex items-start gap-2 text-sm">
-        <input type="checkbox" name="acepto" value="si" required className="mt-0.5 size-5 shrink-0 accent-[var(--azul)]" />
+        <input type="checkbox" name="acepto" value="si" required className="mt-0.5 size-5 shrink-0 accent-[var(--morado)]" />
         <span>
-          Leí y acepto el <Link href="/aviso" target="_blank" className="font-medium text-azul underline">aviso de privacidad</Link>{" "}
+          Leí y acepto el <Link href="/aviso" target="_blank" className="font-medium text-morado underline">aviso de privacidad</Link>{" "}
           (versión {aviso?.version ?? "sin cargar"}). Tu correo solo se muestra si ambas partes aceptan una conexión.
         </span>
       </label>

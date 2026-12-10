@@ -30,7 +30,7 @@ export function FormularioPropuesta({ tipoInicial }: { tipoInicial: TipoPropuest
         const datos = new FormData(e.currentTarget);
         startTransition(() => enviar(datos));
       }}
-      className="space-y-5 rounded-2xl border border-linea bg-white p-5 shadow-[0_1px_2px_rgba(20,33,61,.05)]"
+      className="space-y-5 rounded-2xl border border-linea bg-white p-5 shadow-[0_1px_2px_rgba(34,29,82,.05)]"
     >
       <fieldset>
         <legend className="mb-2 text-sm font-medium">¿De qué se trata?</legend>
@@ -38,7 +38,7 @@ export function FormularioPropuesta({ tipoInicial }: { tipoInicial: TipoPropuest
           {(Object.keys(TIPOS_PROPUESTA) as TipoPropuesta[]).map((t) => (
             <label key={t} className="presionable cursor-pointer">
               <input type="radio" name="tipo" value={t} checked={tipo === t} onChange={() => setTipo(t)} className="peer sr-only" />
-              <span className="block h-full rounded-xl border border-linea p-3 transition-colors duration-150 peer-checked:border-azul peer-checked:bg-azul-50 peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">
+              <span className="block h-full rounded-xl border border-linea p-3 transition-colors duration-150 peer-checked:border-morado peer-checked:bg-morado-50 peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">
                 <span className="block text-sm font-semibold">{TIPOS_PROPUESTA[t].etiqueta}</span>
                 <span className="block text-xs text-gris">{TIPOS_PROPUESTA[t].ayuda}</span>
               </span>

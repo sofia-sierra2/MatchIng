@@ -1,27 +1,35 @@
 @import "tailwindcss";
 
 /*
- * Identidad MatchIng. Tonos aproximados del azul y el amarillo de la Javeriana:
- * para ajustarlos, cambia solo estas variables.
+ * Identidad MatchIng (ver docs/marca.md).
+ * Morado: la marca y las acciones principales. Azul: información y segundo plano.
+ * Amarillo: solo acento (el «Ing» del logo y el botón destacado del menú).
+ * Para ajustar un tono, cambia solo estas variables.
  */
 :root {
   color-scheme: light;
 
-  --azul: #2b5da8;
-  --azul-oscuro: #1f4a8a;
-  --azul-50: #eef3fb;
+  --morado: #534ab7; /* 7,1:1 sobre blanco */
+  --morado-oscuro: #3c3489;
+  --morado-claro: #7f77dd;
+  --morado-100: #cecbf6;
+  --morado-50: #eeedfe;
+  --noche: #221d52; /* barra lateral y fondos oscuros */
+  --azul: #185fa5;
+  --azul-oscuro: #0c447c;
+  --azul-50: #e6f1fb;
   --amarillo: #f5b800;
   --amarillo-50: #fff4cc;
-  --tinta: #14213d; /* texto principal; también el texto sobre amarillo (8,9:1) */
-  --gris: #5b6475;
-  --linea: #e3e7ef;
+  --tinta: #1c1a3a; /* texto principal; también el texto sobre amarillo */
+  --gris: #5d5a73;
+  --linea: #e6e4f0;
   --peligro: #b42318;
   --exito: #0f7a4f;
 
   /* Un color por tipo de tarjeta (todos ≥ 5:1 con texto blanco) */
-  --tipo-semillero: #2b5da8;
-  --tipo-proyecto: #0f7a4f;
-  --tipo-equipo: #6b4fa0;
+  --tipo-semillero: #534ab7;
+  --tipo-proyecto: #185fa5;
+  --tipo-equipo: #8a3ea6;
   --tipo-empresa: #0e7490;
   --tipo-egresado: #0e7490;
   --tipo-intercambio: #b45309;
@@ -32,6 +40,12 @@
 }
 
 @theme inline {
+  --color-morado: var(--morado);
+  --color-morado-oscuro: var(--morado-oscuro);
+  --color-morado-claro: var(--morado-claro);
+  --color-morado-100: var(--morado-100);
+  --color-morado-50: var(--morado-50);
+  --color-noche: var(--noche);
   --color-azul: var(--azul);
   --color-azul-oscuro: var(--azul-oscuro);
   --color-azul-50: var(--azul-50);
@@ -43,8 +57,8 @@
   --color-peligro: var(--peligro);
   --color-exito: var(--exito);
   /* Alias usados por pantallas anteriores */
-  --color-marca: var(--azul);
-  --color-marca-oscuro: var(--azul-oscuro);
+  --color-marca: var(--morado);
+  --color-marca-oscuro: var(--morado-oscuro);
   --color-acento: var(--amarillo);
 
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -65,8 +79,8 @@ body {
 .fondo-plano {
   background-color: #fff;
   background-image:
-    linear-gradient(var(--azul-50) 1px, transparent 1px),
-    linear-gradient(90deg, var(--azul-50) 1px, transparent 1px);
+    linear-gradient(var(--morado-50) 1px, transparent 1px),
+    linear-gradient(90deg, var(--morado-50) 1px, transparent 1px);
   background-size: 24px 24px;
   background-position: -1px -1px;
 }
@@ -89,7 +103,7 @@ body {
 
 /* Esqueletos de carga */
 .esqueleto {
-  background: linear-gradient(90deg, #eef1f6 0%, #f7f8fb 50%, #eef1f6 100%);
+  background: linear-gradient(90deg, #efeef8 0%, #f8f7fc 50%, #efeef8 100%);
   background-size: 200% 100%;
   animation: brillo 1.2s linear infinite;
   border-radius: 8px;

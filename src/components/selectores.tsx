@@ -14,7 +14,7 @@ export function SelectorEtiquetas({
       {etiquetas.map((e) => (
         <label key={e.id} className="cursor-pointer">
           <input type="checkbox" name={nombre} value={e.id} defaultChecked={seleccionadas.includes(e.nombre)} className="peer sr-only" />
-          <span className="inline-block presionable rounded-lg border border-linea bg-white px-3 py-1.5 text-[13px] text-tinta transition-colors duration-150 peer-checked:border-azul peer-checked:bg-azul peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">
+          <span className="inline-block presionable rounded-lg border border-linea bg-white px-3 py-1.5 text-[13px] text-tinta transition-colors duration-150 peer-checked:border-morado peer-checked:bg-morado peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">
             {e.nombre}
           </span>
         </label>
@@ -42,7 +42,7 @@ export function SelectorFranjas({ nombre, seleccionadas = [] }: { nombre: string
                 <td key={d} className="p-0.5">
                   <label className="cursor-pointer">
                     <input type="checkbox" name={nombre} value={valor} defaultChecked={seleccionadas.includes(valor)} aria-label={`${d} ${etiqueta}`} className="peer sr-only" />
-                    <span className="block h-9 w-10 rounded-lg border border-linea bg-white transition-colors duration-150 peer-checked:border-azul peer-checked:bg-azul peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo" />
+                    <span className="block h-9 w-10 rounded-lg border border-linea bg-white transition-colors duration-150 peer-checked:border-morado peer-checked:bg-morado peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo" />
                   </label>
                 </td>
               );

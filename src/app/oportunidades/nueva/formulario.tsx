@@ -42,7 +42,7 @@ export function FormularioOportunidad({ tipos, etiquetas, admin }: { tipos: Tipo
       aria-describedby={estado.error ? idError : undefined}
       className="space-y-6"
     >
-      <fieldset className="rounded-2xl border border-linea bg-white p-5 shadow-[0_1px_2px_rgba(20,33,61,.05)]">
+      <fieldset className="rounded-2xl border border-linea bg-white p-5 shadow-[0_1px_2px_rgba(34,29,82,.05)]">
         <legend className="sr-only">Tipo</legend>
         <p className="mb-3 text-base font-semibold">¿Qué quieres publicar?</p>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -54,7 +54,7 @@ export function FormularioOportunidad({ tipos, etiquetas, admin }: { tipos: Tipo
                   type="radio" name="tipo" value={t} checked={tipo === t} required className="peer sr-only"
                   onChange={() => { setTipo(t); setPideHoja(PIDE_HOJA_VIDA.includes(t)); }}
                 />
-                <span className="flex items-center gap-2.5 rounded-xl border border-linea p-3 text-sm font-medium transition-colors duration-150 peer-checked:border-azul peer-checked:bg-azul-50 peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">
+                <span className="flex items-center gap-2.5 rounded-xl border border-linea p-3 text-sm font-medium transition-colors duration-150 peer-checked:border-morado peer-checked:bg-morado-50 peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">
                   <span className="grid size-8 place-items-center rounded-lg text-white" style={{ background: color }}><Icono tam={18} /></span>
                   {etiqueta}
                 </span>
@@ -176,7 +176,7 @@ export function FormularioOportunidad({ tipos, etiquetas, admin }: { tipos: Tipo
       <Seccion titulo="Postulación">
         <p className="text-sm text-gris">Quien se postule siempre envía nombre completo, correo, teléfono, semestre y por qué le interesa.</p>
         <label className="mt-4 flex cursor-pointer items-start gap-3">
-          <input type="checkbox" name="pide_hoja_vida" checked={pideHoja} onChange={(e) => setPideHoja(e.target.checked)} className="mt-0.5 size-5 accent-azul" />
+          <input type="checkbox" name="pide_hoja_vida" checked={pideHoja} onChange={(e) => setPideHoja(e.target.checked)} className="mt-0.5 size-5 accent-morado" />
           <span className="text-sm">
             <span className="font-medium">Pedir hoja de vida (PDF)</span>
             <span className="block text-xs text-gris">Recomendado para prácticas, empresas y egresados.</span>
@@ -189,13 +189,13 @@ export function FormularioOportunidad({ tipos, etiquetas, admin }: { tipos: Tipo
         )}
       </Seccion>
 
-      <div className="sticky bottom-20 z-10 flex flex-col items-end gap-2 lg:bottom-6">
+      <div className="sticky bottom-4 z-10 flex flex-col items-end gap-2 lg:bottom-6">
         {estado.error && (
           <p id={idError} role="alert" className="aparecer w-full rounded-xl border border-[#f3c7c2] bg-[#fef6f5] px-3.5 py-2.5 text-sm text-peligro sm:w-auto">
             {estado.error}
           </p>
         )}
-        <button disabled={enviando} className={`${estiloBoton} w-full shadow-[0_10px_24px_-10px_rgba(43,93,168,.8)] sm:w-auto`}>
+        <button disabled={enviando} className={`${estiloBoton} w-full shadow-[0_10px_24px_-10px_rgba(83,74,183,.8)] sm:w-auto`}>
           {enviando ? "Publicando…" : "Publicar oportunidad"}
         </button>
       </div>

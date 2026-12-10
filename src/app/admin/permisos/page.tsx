@@ -31,7 +31,7 @@ export default async function Permisos() {
                 <p className="mt-2 text-sm font-medium">{p.titulo}</p>
                 <p className="mt-1 whitespace-pre-line text-sm text-tinta/90">{p.mensaje}</p>
                 {p.autor_id && (
-                  <form action={aprobarSolicitudPermiso.bind(null, p.id, p.autor_id)} className="mt-3 space-y-3 rounded-xl bg-azul-50/60 p-3">
+                  <form action={aprobarSolicitudPermiso.bind(null, p.id, p.autor_id)} className="mt-3 space-y-3 rounded-xl bg-morado-50/60 p-3">
                     <label className="block space-y-1">
                       <span className="text-sm font-medium">Publicará como</span>
                       <input name="organizacion" required minLength={2} maxLength={120} defaultValue={p.titulo.slice(0, 120)} className={estiloCampo} />

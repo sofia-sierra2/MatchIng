@@ -37,7 +37,7 @@ export function FormularioEntrar() {
 
   return (
     <div className="mt-6 space-y-4 text-left">
-      <p role="status" className="rounded-lg bg-azul-50 p-3 text-sm text-tinta">
+      <p role="status" className="rounded-lg bg-morado-50 p-3 text-sm text-tinta">
         {enlace.aviso ?? (
           <>Te enviamos un enlace a <strong>{enlace.correo}</strong>. Ábrelo en este mismo navegador o escribe el código de 6 dígitos.</>
         )}

@@ -88,39 +88,38 @@ export interface Enlace {
   icono: ClaveIcono;
   destacado?: boolean;
   /** Si aparece en la barra inferior del celular (máximo 5). */
-  movil: boolean;
 }
 
 /** Menú de cada rol: cada uno ve solo las páginas que le sirven. */
 export function enlacesPara(rol: Rol): Enlace[] {
   if (rol === "admin") {
     return [
-      { href: "/admin", etiqueta: "Resumen", largo: "Resumen", icono: "tablero", movil: true },
-      { href: "/admin/permisos", etiqueta: "Permisos", largo: "Permisos para publicar", icono: "escudo", movil: true },
-      { href: "/oportunidades/nueva", etiqueta: "Publicar", largo: "Publicar convocatoria", icono: "mas", destacado: true, movil: true },
-      { href: "/admin/propuestas", etiqueta: "Propuestas", largo: "Propuestas", icono: "buzon", movil: true },
-      { href: "/admin/oportunidades", etiqueta: "Convocatorias", largo: "Convocatorias", icono: "lista", movil: false },
-      { href: "/conexiones", etiqueta: "Postulaciones", largo: "Postulaciones recibidas", icono: "nodos", movil: false },
-      { href: "/admin/actividad", etiqueta: "Actividad", largo: "Historial de cambios", icono: "historial", movil: false },
-      { href: "/perfil", etiqueta: "Perfil", largo: "Perfil", icono: "persona", movil: true },
+      { href: "/admin", etiqueta: "Resumen", largo: "Resumen", icono: "tablero" },
+      { href: "/admin/permisos", etiqueta: "Permisos", largo: "Permisos para publicar", icono: "escudo" },
+      { href: "/oportunidades/nueva", etiqueta: "Publicar", largo: "Publicar convocatoria", icono: "mas", destacado: true },
+      { href: "/admin/propuestas", etiqueta: "Propuestas", largo: "Propuestas", icono: "buzon" },
+      { href: "/admin/oportunidades", etiqueta: "Convocatorias", largo: "Convocatorias", icono: "lista" },
+      { href: "/conexiones", etiqueta: "Postulaciones", largo: "Postulaciones recibidas", icono: "nodos" },
+      { href: "/admin/actividad", etiqueta: "Actividad", largo: "Historial de cambios", icono: "historial" },
+      { href: "/perfil", etiqueta: "Perfil", largo: "Perfil", icono: "persona" },
     ];
   }
   const comunes = (centro: Enlace, conexiones: Enlace): Enlace[] => [
-    { href: "/", etiqueta: "Descubrir", largo: "Descubrir", icono: "brujula", movil: true },
-    { href: "/explorar", etiqueta: "Explorar", largo: "Explorar", icono: "lista", movil: true },
+    { href: "/", etiqueta: "Descubrir", largo: "Descubrir", icono: "brujula" },
+    { href: "/explorar", etiqueta: "Explorar", largo: "Explorar", icono: "lista" },
     centro,
     conexiones,
-    { href: "/perfil", etiqueta: "Perfil", largo: "Perfil", icono: "persona", movil: true },
+    { href: "/perfil", etiqueta: "Perfil", largo: "Perfil", icono: "persona" },
   ];
   if (rol === "publicador") {
     return comunes(
-      { href: "/oportunidades/nueva", etiqueta: "Crear", largo: "Crear convocatoria", icono: "mas", destacado: true, movil: true },
-      { href: "/conexiones", etiqueta: "Conexiones", largo: "Postulaciones y conexiones", icono: "nodos", movil: true },
+      { href: "/oportunidades/nueva", etiqueta: "Crear", largo: "Crear convocatoria", icono: "mas", destacado: true },
+      { href: "/conexiones", etiqueta: "Conexiones", largo: "Postulaciones y conexiones", icono: "nodos" },
     );
   }
   return comunes(
-    { href: "/proponer", etiqueta: "Proponer", largo: "Proponer una idea", icono: "mas", destacado: true, movil: true },
-    { href: "/conexiones", etiqueta: "Postulaciones", largo: "Mis postulaciones", icono: "nodos", movil: true },
+    { href: "/proponer", etiqueta: "Proponer", largo: "Proponer una idea", icono: "mas", destacado: true },
+    { href: "/conexiones", etiqueta: "Postulaciones", largo: "Mis postulaciones", icono: "nodos" },
   );
 }
 

@@ -14,7 +14,7 @@ export function SelectorTipos({ seleccionados = POR_DEFECTO }: { seleccionados?:
       {(Object.keys(TIPOS) as Tipo[]).map((t) => (
         <label key={t} className="cursor-pointer">
           <input type="checkbox" name="tipos" value={t} defaultChecked={seleccionados.includes(t)} className="peer sr-only" />
-          <span className="inline-block rounded-lg border border-linea px-3 py-1.5 text-[13px] transition-colors duration-150 peer-checked:border-azul peer-checked:bg-azul peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">
+          <span className="inline-block rounded-lg border border-linea px-3 py-1.5 text-[13px] transition-colors duration-150 peer-checked:border-morado peer-checked:bg-morado peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-amarillo">
             {TIPOS[t]}
           </span>
         </label>

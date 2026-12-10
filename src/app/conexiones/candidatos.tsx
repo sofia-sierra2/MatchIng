@@ -24,7 +24,7 @@ export function Candidatos() {
               <Puntaje valor={c.puntaje} />
             </div>
             <p className="text-xs text-gris">{c.meta}</p>
-            <p className="mt-1 text-sm">para <Link href={c.href} className="font-medium text-azul hover:underline">{c.paraPublicacion}</Link></p>
+            <p className="mt-1 text-sm">para <Link href={c.href} className="font-medium text-morado hover:underline">{c.paraPublicacion}</Link></p>
             <button
               onClick={() => { quitar(CLAVES.candidatos, c.clave); setLista((l) => l.filter((x) => x.clave !== c.clave)); }}
               className="mt-2 text-xs text-gris hover:text-peligro hover:underline"

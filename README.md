@@ -117,6 +117,7 @@ Tres roles con interfaces distintas: **estudiante**, **estudiante con permiso pa
 | `supabase/tests/acceso.test.sql` | Dominio institucional, límite de intentos y aislamiento entre usuarios al publicar, solicitar, aceptar y eliminar la cuenta |
 | `supabase/tests/roles.test.sql` | Roles, historial de postulaciones y permisos, moderación y resumen de la administración |
 | `docs/roles-y-permisos.md` | **Roles, qué ve cada uno, quién cambia cada estado y demo de dar o quitar permisos** |
+| `docs/marca.md` | **Colores (morado y azul), logo, navegación y cuándo usar cada color** |
 | `pruebas/` | Prueba de punta a punta con dos sesiones reales |
 | `supabase/templates/enlace.html` | Correo del enlace (español) |
 | `scripts/seed.ts` | Datos falsos (solo corre contra Supabase local) |

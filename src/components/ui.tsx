@@ -7,11 +7,11 @@ import { IconoCircuitoRoto, IconoEngranaje } from "./iconos";
 import { AVISOS } from "@/contenido/avisos";
 
 export const estiloCampo =
-  "w-full rounded-xl border border-linea bg-white px-3.5 py-2.5 text-[15px] text-tinta placeholder:text-gris/70 transition-[border-color,box-shadow] duration-150 focus:border-azul focus:outline-none focus:ring-4 focus:ring-azul/15";
+  "w-full rounded-xl border border-linea bg-white px-3.5 py-2.5 text-[15px] text-tinta placeholder:text-gris/70 transition-[border-color,box-shadow] duration-150 focus:border-morado focus:outline-none focus:ring-4 focus:ring-morado/15";
 export const estiloBoton =
-  "presionable inline-flex items-center justify-center gap-2 rounded-xl bg-azul px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-azul-oscuro disabled:opacity-50";
+  "presionable inline-flex items-center justify-center gap-2 rounded-xl bg-morado px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-morado-oscuro disabled:opacity-50";
 export const estiloBotonSecundario =
-  "presionable inline-flex items-center justify-center gap-2 rounded-xl border border-linea bg-white px-3.5 py-2 text-sm font-medium text-tinta transition-colors duration-150 hover:border-azul hover:text-azul";
+  "presionable inline-flex items-center justify-center gap-2 rounded-xl border border-linea bg-white px-3.5 py-2 text-sm font-medium text-tinta transition-colors duration-150 hover:border-morado hover:text-morado";
 export const estiloBotonAmarillo =
   "presionable inline-flex items-center justify-center gap-2 rounded-xl bg-amarillo px-4 py-2.5 text-sm font-semibold text-tinta transition-colors duration-150 hover:bg-[#e6ad00]";
 
@@ -40,12 +40,12 @@ export function Puntaje({ valor }: { valor: number }) {
 export function Razones({ resultado, titulo = false }: { resultado: ResultadoMatch; titulo?: boolean }) {
   if (resultado.razones.length === 0) return null;
   return (
-    <div className={titulo ? "rounded-xl bg-azul-50 px-3 py-2.5" : ""}>
-      {titulo && <p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-azul-oscuro">Por qué coinciden</p>}
+    <div className={titulo ? "rounded-xl bg-morado-50 px-3 py-2.5" : ""}>
+      {titulo && <p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-morado-oscuro">Por qué coinciden</p>}
       <ul className="space-y-1 text-[13px] text-tinta">
         {resultado.razones.map((r) => (
           <li key={r} className="flex gap-2">
-            <span aria-hidden="true" className="mt-[5px] size-2 shrink-0 rotate-45 rounded-[2px] border-2 border-azul" />
+            <span aria-hidden="true" className="mt-[5px] size-2 shrink-0 rotate-45 rounded-[2px] border-2 border-morado" />
             {r}
           </li>
         ))}
@@ -78,8 +78,8 @@ export function DesgloseAfinidad({ resultado }: { resultado: ResultadoMatch }) {
                 <span>{nombre} <span className="text-gris">· pesa {Math.round(peso * 100)} %</span></span>
                 <span className="font-mono">+{Math.round(valor * peso * 100)}</span>
               </div>
-              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-azul-50">
-                <div className="h-full rounded-full bg-azul" style={{ width: `${Math.round(valor * 100)}%` }} />
+              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-morado-50">
+                <div className="h-full rounded-full bg-morado" style={{ width: `${Math.round(valor * 100)}%` }} />
               </div>
             </li>
           );
@@ -97,7 +97,7 @@ export function TarjetaOportunidad({ op, resultado }: { op: Oportunidad; resulta
   return (
     <Link
       href={`/oportunidades/${op.id}`}
-      className="presionable group relative flex flex-col gap-2.5 overflow-hidden rounded-2xl border border-linea bg-white p-4 pl-5 shadow-[0_1px_2px_rgba(20,33,61,.05)] transition-[border-color,box-shadow] duration-200 [@media(hover:hover)]:hover:border-azul/40 [@media(hover:hover)]:hover:shadow-[0_8px_24px_-10px_rgba(20,33,61,.25)]"
+      className="presionable group relative flex flex-col gap-2.5 overflow-hidden rounded-2xl border border-linea bg-white p-4 pl-5 shadow-[0_1px_2px_rgba(34,29,82,.05)] transition-[border-color,box-shadow] duration-200 [@media(hover:hover)]:hover:border-morado/40 [@media(hover:hover)]:hover:shadow-[0_8px_24px_-10px_rgba(34,29,82,.25)]"
     >
       <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5" style={{ background: color }} />
       <div className="flex items-center justify-between gap-2">
@@ -121,7 +121,7 @@ export function TarjetaOportunidad({ op, resultado }: { op: Oportunidad; resulta
 
 export function Seccion({ titulo, children, accion, id }: { titulo: string; children: ReactNode; accion?: ReactNode; id?: string }) {
   return (
-    <section id={id} className="rounded-2xl border border-linea bg-white p-5 shadow-[0_1px_2px_rgba(20,33,61,.05)]">
+    <section id={id} className="rounded-2xl border border-linea bg-white p-5 shadow-[0_1px_2px_rgba(34,29,82,.05)]">
       <div className="mb-4 flex items-center justify-between gap-3">
         <h2 className="text-base font-semibold text-tinta">{titulo}</h2>
         {accion}
@@ -155,7 +155,7 @@ export function MarcaBorrador() {
 export function EstadoVacio({ titulo, texto, accion }: { titulo: string; texto?: string; accion?: ReactNode }) {
   return (
     <div className="fondo-plano aparecer flex flex-col items-center justify-center gap-3 rounded-2xl border border-linea px-6 py-12 text-center">
-      <span className="grid size-14 place-items-center rounded-2xl bg-white text-azul shadow-sm"><IconoEngranaje tam={30} /></span>
+      <span className="grid size-14 place-items-center rounded-2xl bg-white text-morado shadow-sm"><IconoEngranaje tam={30} /></span>
       <p className="font-semibold text-tinta">{titulo}</p>
       {texto && <p className="max-w-sm text-sm text-gris">{texto}</p>}
       {accion}

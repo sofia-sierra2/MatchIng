@@ -93,15 +93,15 @@ export default async function Conexiones({ searchParams }: { searchParams: Promi
                   <div>
                     <p className="font-semibold">{s.perfil?.nombre ?? "Perfil oculto"}</p>
                     {s.perfil && <p className="text-xs text-gris">{s.perfil.programa} · {s.perfil.semestre}.º semestre</p>}
-                    <p className="mt-1 text-sm">se postuló a <Link href={`/oportunidades/${s.oportunidad_id}`} className="font-medium text-azul hover:underline">{s.oportunidad?.titulo}</Link></p>
+                    <p className="mt-1 text-sm">se postuló a <Link href={`/oportunidades/${s.oportunidad_id}`} className="font-medium text-morado hover:underline">{s.oportunidad?.titulo}</Link></p>
                   </div>
                   <div className="flex gap-2">
                     <form action={responderSolicitud.bind(null, s.id, s.oportunidad_id, "rechazada")}><button className={estiloBotonSecundario}>Rechazar</button></form>
                     <form action={responderSolicitud.bind(null, s.id, s.oportunidad_id, "aceptada")}><button className={estiloBoton}>Aceptar</button></form>
                   </div>
                 </div>
-                {s.mensaje && <p className="mt-3 rounded-xl bg-azul-50/60 px-3 py-2 text-sm">“{s.mensaje}”</p>}
-                <Link href={`/oportunidades/${s.oportunidad_id}`} className="mt-2 inline-block text-sm font-medium text-azul hover:underline">Ver postulación completa y contacto</Link>
+                {s.mensaje && <p className="mt-3 rounded-xl bg-morado-50/60 px-3 py-2 text-sm">“{s.mensaje}”</p>}
+                <Link href={`/oportunidades/${s.oportunidad_id}`} className="mt-2 inline-block text-sm font-medium text-morado hover:underline">Ver postulación completa y contacto</Link>
                 <LineaTiempo eventos={historial.get(s.id) ?? []} />
               </li>
             ))}
@@ -119,7 +119,7 @@ export default async function Conexiones({ searchParams }: { searchParams: Promi
               <li key={s.id} className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-linea bg-white p-4">
                 <div className="min-w-0">
                   {s.oportunidad && <DistintivoTipo tipo={s.oportunidad.tipo} />}
-                  <Link href={`/oportunidades/${s.oportunidad_id}`} className="mt-1 block font-medium hover:text-azul">{s.oportunidad?.titulo}</Link>
+                  <Link href={`/oportunidades/${s.oportunidad_id}`} className="mt-1 block font-medium hover:text-morado">{s.oportunidad?.titulo}</Link>
                   <LineaTiempo eventos={historial.get(s.id) ?? []} />
                 </div>
                 <div className="flex items-center gap-2">
@@ -144,7 +144,7 @@ export default async function Conexiones({ searchParams }: { searchParams: Promi
                 <p className="font-semibold">{nombre}</p>
                 <p className="text-xs text-gris">por <Link href={`/oportunidades/${s.oportunidad_id}`} className="hover:underline">{s.oportunidad?.titulo}</Link></p>
                 {correo.get(otro) ? (
-                  <a href={`mailto:${correo.get(otro)}`} className="mt-3 inline-block rounded-lg bg-azul-50 px-2.5 py-1 text-sm font-medium text-azul-oscuro hover:underline">{correo.get(otro)}</a>
+                  <a href={`mailto:${correo.get(otro)}`} className="mt-3 inline-block rounded-lg bg-morado-50 px-2.5 py-1 text-sm font-medium text-morado-oscuro hover:underline">{correo.get(otro)}</a>
                 ) : (
                   <p className="mt-3 text-xs text-gris">Contacto no disponible</p>
                 )}

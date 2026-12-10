@@ -39,7 +39,7 @@ export default async function MiPerfil() {
     <div className="grid gap-6 lg:grid-cols-5">
       <div className="space-y-6 lg:col-span-3">
         <header className="flex items-center gap-4">
-          <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-azul font-mono text-xl font-semibold text-white">{iniciales(perfil.nombre)}</span>
+          <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-morado font-mono text-xl font-semibold text-white">{iniciales(perfil.nombre)}</span>
           <div className="min-w-0">
             <h1 className="truncate text-2xl font-bold tracking-tight">{perfil.nombre}</h1>
             <p className="text-sm text-gris">{perfil.programa} · {perfil.semestre}.º semestre</p>
@@ -51,7 +51,7 @@ export default async function MiPerfil() {
             <h2 id="progreso" className="font-semibold">Tu perfil está al <span className="font-mono">{progreso.porcentaje} %</span></h2>
             <span className="text-xs text-gris">{progreso.hechos} de {progreso.total} pasos</span>
           </div>
-          <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-azul-50" role="progressbar" aria-valuenow={progreso.porcentaje} aria-valuemin={0} aria-valuemax={100} aria-labelledby="progreso">
+          <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-morado-50" role="progressbar" aria-valuenow={progreso.porcentaje} aria-valuemin={0} aria-valuemax={100} aria-labelledby="progreso">
             <div className="h-full rounded-full bg-amarillo transition-[width] duration-200" style={{ width: `${progreso.porcentaje}%` }} />
           </div>
           <ul className="mt-4 grid gap-1.5 text-sm sm:grid-cols-2">
@@ -114,15 +114,15 @@ export default async function MiPerfil() {
             </>
           )}
 
-          <div className="sticky bottom-20 z-10 flex justify-end lg:bottom-6">
-            <button className={`${estiloBoton} w-full shadow-[0_10px_24px_-10px_rgba(43,93,168,.8)] sm:w-auto`}>Guardar cambios</button>
+          <div className="sticky bottom-4 z-10 flex justify-end lg:bottom-6">
+            <button className={`${estiloBoton} w-full shadow-[0_10px_24px_-10px_rgba(83,74,183,.8)] sm:w-auto`}>Guardar cambios</button>
           </div>
         </form>
       </div>
 
       <div className="space-y-6 lg:col-span-2">
         <Seccion titulo="Tu rol">
-          <span className={`inline-block rounded-md px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${esAdmin ? "bg-tinta text-white" : rol.rol === "publicador" ? "bg-amarillo text-tinta" : "bg-azul-50 text-azul-oscuro"}`}>
+          <span className={`inline-block rounded-md px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${esAdmin ? "bg-tinta text-white" : rol.rol === "publicador" ? "bg-amarillo text-tinta" : "bg-morado-50 text-morado-oscuro"}`}>
             {ROLES[rol.rol].nombre}
           </span>
           <p className="mt-2 text-sm text-gris">{ROLES[rol.rol].descripcion}</p>
@@ -163,7 +163,7 @@ export default async function MiPerfil() {
             {misOportunidades.map((o) => (
               <li key={o.id}>
                 <DistintivoTipo tipo={o.tipo} />
-                <Link href={`/oportunidades/${o.id}`} className="mt-0.5 block text-sm font-medium hover:text-azul">{o.titulo}</Link>
+                <Link href={`/oportunidades/${o.id}`} className="mt-0.5 block text-sm font-medium hover:text-morado">{o.titulo}</Link>
                 <span className="text-xs text-gris">{o.estado === "abierta" ? "Abierta" : "Cerrada"}</span>
               </li>
             ))}
@@ -178,18 +178,18 @@ export default async function MiPerfil() {
 
         <section className="rounded-2xl border border-linea bg-white p-5">
           <div className="mb-3 flex items-center gap-2">
-            <span className="text-azul"><IconoEscudo /></span>
+            <span className="text-morado"><IconoEscudo /></span>
             <h2 className="font-semibold">{AVISOS.comoUsamosTusDatos.titulo}</h2>
           </div>
           <MarcaBorrador />
           <ul className="mt-3 space-y-2 text-sm text-tinta">
-            {AVISOS.comoUsamosTusDatos.puntos.map((p) => <li key={p} className="flex gap-2"><span aria-hidden="true" className="mt-[7px] size-1.5 shrink-0 rounded-full bg-azul" />{p}</li>)}
+            {AVISOS.comoUsamosTusDatos.puntos.map((p) => <li key={p} className="flex gap-2"><span aria-hidden="true" className="mt-[7px] size-1.5 shrink-0 rounded-full bg-morado" />{p}</li>)}
           </ul>
           <p className="mt-3 text-xs text-gris">
             {consentimiento.data
               ? `Aceptaste el aviso versión ${consentimiento.data.aviso_version} el ${new Date(consentimiento.data.aceptado_en).toLocaleDateString("es-CO")}.`
               : "No hay registro de consentimiento."}{" "}
-            <Link href="/aviso" className="font-medium text-azul underline">Ver aviso completo</Link>
+            <Link href="/aviso" className="font-medium text-morado underline">Ver aviso completo</Link>
           </p>
         </section>
 
@@ -197,7 +197,7 @@ export default async function MiPerfil() {
           <h2 className="mb-3 font-semibold">Tus datos</h2>
           <ul className="divide-y divide-linea text-sm">
             <li>
-              <Link href="/mis-datos" className="flex items-center justify-between py-3 font-medium hover:text-azul">
+              <Link href="/mis-datos" className="flex items-center justify-between py-3 font-medium hover:text-morado">
                 Ver mis datos <IconoFlecha tam={16} />
               </Link>
             </li>

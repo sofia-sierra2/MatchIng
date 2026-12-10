@@ -17,8 +17,8 @@ export default async function Entrar({ searchParams }: { searchParams: Promise<{
   const usuarios = usuariosDePrueba(enNube);
 
   return (
-    <div className="mx-auto mt-6 max-w-md rounded-3xl border border-linea bg-white p-8 text-center shadow-[0_20px_50px_-24px_rgba(20,33,61,.35)]">
-      <span className="mx-auto mb-5 grid size-14 place-items-center rounded-2xl bg-azul text-white"><IconoNodos tam={30} /></span>
+    <div className="mx-auto mt-6 max-w-md rounded-3xl border border-linea bg-white p-8 text-center shadow-[0_20px_50px_-24px_rgba(34,29,82,.35)]">
+      <span className="mx-auto mb-5 grid size-14 place-items-center rounded-2xl bg-morado text-white"><IconoNodos tam={30} /></span>
       <h1 className="text-[26px] leading-none"><Logo /></h1>
       <p className="mt-3 text-[15px] text-gris">
         Encuentra compañeros, proyectos, semilleros y oportunidades en Ingeniería Javeriana.
@@ -39,7 +39,7 @@ export default async function Entrar({ searchParams }: { searchParams: Promise<{
 
           {demo && (
             <div className="mt-6 border-t border-dashed border-linea pt-6">
-              <p className="rounded-xl bg-azul-50 p-3 text-left text-xs text-tinta">
+              <p className="rounded-xl bg-morado-50 p-3 text-left text-xs text-tinta">
                 Modo demo (DEMO_MODE=true, solo en local): entra con un usuario de prueba. Todos los datos son inventados.
               </p>
               <form action={entrarComoPrueba} className="mt-3 flex flex-col gap-3">
@@ -63,7 +63,7 @@ function SitioDemo({ usuarios }: { usuarios: ReturnType<typeof usuariosDePrueba>
   const [principal, ...resto] = usuarios;
   return (
     <div className="mt-6 text-left">
-      <p className="rounded-xl bg-azul-50 p-3 text-xs text-tinta">
+      <p className="rounded-xl bg-morado-50 p-3 text-xs text-tinta">
         <strong>Sitio de demostración.</strong> Todas las personas, oportunidades y postulaciones son inventadas. Elige una
         cuenta de prueba para entrar; no escribas datos reales. Para probar entre dos personas, entra con una cuenta en el
         computador y con otra en el celular.

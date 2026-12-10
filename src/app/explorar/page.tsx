@@ -50,7 +50,7 @@ export default async function Explorar({ searchParams }: { searchParams: Promise
         })}
       </nav>
 
-      <form className="mb-6 grid gap-3 rounded-2xl border border-linea bg-white p-4 shadow-[0_1px_2px_rgba(20,33,61,.05)] md:grid-cols-4">
+      <form className="mb-6 grid gap-3 rounded-2xl border border-linea bg-white p-4 shadow-[0_1px_2px_rgba(34,29,82,.05)] md:grid-cols-4">
         {filtros.tipo && <input type="hidden" name="tipo" value={filtros.tipo} />}
         <label className="relative md:col-span-4">
           <span className="sr-only">Buscar</span>

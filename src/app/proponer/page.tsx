@@ -34,7 +34,7 @@ export default async function Proponer({ searchParams }: { searchParams: Promise
                   <p className="truncate font-medium">{p.titulo}</p>
                   <p className="text-xs text-gris">{TIPOS_PROPUESTA[p.tipo as TipoPropuesta].etiqueta} · {formatearFecha(p.creada.slice(0, 10))}</p>
                 </div>
-                <span className="shrink-0 rounded-md bg-azul-50 px-2 py-0.5 text-xs font-medium text-azul-oscuro">
+                <span className="shrink-0 rounded-md bg-morado-50 px-2 py-0.5 text-xs font-medium text-morado-oscuro">
                   {ESTADOS_PROPUESTA[p.estado as keyof typeof ESTADOS_PROPUESTA]}
                 </span>
               </li>

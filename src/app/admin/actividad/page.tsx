@@ -18,7 +18,7 @@ export default async function Actividad() {
       <ol className="relative space-y-4 border-l border-linea pl-5">
         {actividad.map((a) => (
           <li key={a.clave} className="relative text-sm">
-            <span className={`absolute -left-[31px] grid size-5 place-items-center rounded-full ${a.clase === "permiso" ? "bg-tinta text-white" : "bg-azul-50 text-azul"}`}>
+            <span className={`absolute -left-[31px] grid size-5 place-items-center rounded-full ${a.clase === "permiso" ? "bg-tinta text-white" : "bg-morado-50 text-morado"}`}>
               {a.clase === "permiso" ? <IconoEscudo tam={12} /> : <IconoNodos tam={12} />}
             </span>
             {a.clase === "permiso" ? (
@@ -26,7 +26,7 @@ export default async function Actividad() {
             ) : (
               <p>
                 {textoEventoSolicitud(a.evento)} en{" "}
-                <Link href={`/oportunidades/${a.evento.oportunidadId}`} className="font-medium text-azul hover:underline">{a.evento.oportunidad}</Link>
+                <Link href={`/oportunidades/${a.evento.oportunidadId}`} className="font-medium text-morado hover:underline">{a.evento.oportunidad}</Link>
               </p>
             )}
             <p className="text-xs text-gris">{formatearMomento(a.fecha)}</p>

@@ -52,7 +52,7 @@ export function VigilanteRol({ rol, huella }: { rol: Rol; huella: string }) {
   return (
     <div
       role="status"
-      className="aparecer fixed inset-x-4 bottom-24 z-40 mx-auto flex max-w-md items-start gap-3 rounded-2xl border border-amarillo bg-amarillo-50 px-4 py-3 text-sm text-tinta shadow-[0_10px_30px_-12px_rgba(20,33,61,.45)] lg:bottom-6 lg:left-auto lg:right-6 lg:mx-0"
+      className="aparecer fixed inset-x-4 bottom-6 z-40 mx-auto flex max-w-md items-start gap-3 rounded-2xl border border-amarillo bg-amarillo-50 px-4 py-3 text-sm text-tinta shadow-[0_10px_30px_-12px_rgba(34,29,82,.45)] lg:bottom-6 lg:left-auto lg:right-6 lg:mx-0"
     >
       <p className="flex-1">{aviso}</p>
       <button onClick={() => setAviso(null)} className="presionable shrink-0 font-semibold text-gris hover:text-tinta" aria-label="Cerrar aviso">

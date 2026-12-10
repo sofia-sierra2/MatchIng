@@ -32,7 +32,7 @@ export default async function ConvocatoriasAdmin({ searchParams }: { searchParam
           <li key={o.id} className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
             <div className="min-w-0 flex-1">
               <DistintivoTipo tipo={o.tipo} />
-              <Link href={`/oportunidades/${o.id}`} className="mt-0.5 block font-medium hover:text-azul">{o.titulo}</Link>
+              <Link href={`/oportunidades/${o.id}`} className="mt-0.5 block font-medium hover:text-morado">{o.titulo}</Link>
               <p className="text-xs text-gris">
                 {o.creadorNombre ?? "Perfil oculto"} · cierra {formatearFecha(o.fechaCierre)} ·{" "}
                 <span className="font-mono">{porOportunidad[o.id] ?? 0}</span> postulaciones

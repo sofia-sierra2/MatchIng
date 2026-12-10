@@ -40,7 +40,7 @@ export function Bienvenida({ versionAviso, requiereConsentimiento }: { versionAv
         </div>
         <div className="mt-4 flex gap-1.5" aria-hidden="true">
           {Array.from({ length: total }, (_, i) => (
-            <span key={i} className={`h-1 flex-1 rounded-full transition-colors duration-200 ${i <= paso ? "bg-azul" : "bg-linea"}`} />
+            <span key={i} className={`h-1 flex-1 rounded-full transition-colors duration-200 ${i <= paso ? "bg-morado" : "bg-linea"}`} />
           ))}
         </div>
 
@@ -51,7 +51,7 @@ export function Bienvenida({ versionAviso, requiereConsentimiento }: { versionAv
           <div key={paso} className="deslizar flex flex-1 flex-col justify-center py-10" aria-live="polite">
             {!enConsentimiento ? (
               <>
-                <span className="mb-6 grid size-16 place-items-center rounded-2xl bg-white text-azul shadow-[0_8px_20px_-10px_rgba(20,33,61,.4)]">
+                <span className="mb-6 grid size-16 place-items-center rounded-2xl bg-white text-morado shadow-[0_8px_20px_-10px_rgba(34,29,82,.4)]">
                   <pantalla.Icono tam={34} />
                 </span>
                 <h1 className="text-[28px] font-bold leading-tight tracking-tight">{pantalla.titulo}</h1>
@@ -62,12 +62,12 @@ export function Bienvenida({ versionAviso, requiereConsentimiento }: { versionAv
                     <ul className="mt-3 space-y-2.5 text-sm text-tinta">
                       {AVISOS.comoUsamosTusDatos.puntos.map((p) => (
                         <li key={p} className="flex gap-2.5">
-                          <span className="mt-0.5 text-azul"><IconoCandado tam={16} /></span>
+                          <span className="mt-0.5 text-morado"><IconoCandado tam={16} /></span>
                           {p}
                         </li>
                       ))}
                     </ul>
-                    <Link href="/aviso" target="_blank" className="mt-3 inline-block text-sm font-medium text-azul underline">
+                    <Link href="/aviso" target="_blank" className="mt-3 inline-block text-sm font-medium text-morado underline">
                       Leer el aviso completo
                     </Link>
                   </div>
@@ -89,11 +89,11 @@ export function Bienvenida({ versionAviso, requiereConsentimiento }: { versionAv
                       required
                       checked={acepto}
                       onChange={(e) => setAcepto(e.target.checked)}
-                      className="mt-0.5 size-5 shrink-0 accent-[var(--azul)]"
+                      className="mt-0.5 size-5 shrink-0 accent-[var(--morado)]"
                     />
                     <span>
                       {AVISOS.casillaConsentimiento(versionAviso)}{" "}
-                      <Link href="/aviso" target="_blank" className="font-medium text-azul underline">Ver aviso</Link>
+                      <Link href="/aviso" target="_blank" className="font-medium text-morado underline">Ver aviso</Link>
                     </span>
                   </label>
                   <p className="mt-3 text-xs text-gris">

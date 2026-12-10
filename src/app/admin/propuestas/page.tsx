@@ -58,7 +58,7 @@ export default async function Propuestas({ searchParams }: { searchParams: Promi
             </div>
             <p className="mt-2 whitespace-pre-line text-sm text-tinta/90">{p.mensaje}</p>
             {p.tipo === "publicar" && p.estado === "nueva" && (
-              <Link href="/admin/permisos" className="mt-2 inline-block text-sm font-medium text-azul hover:underline">Revisar en Permisos →</Link>
+              <Link href="/admin/permisos" className="mt-2 inline-block text-sm font-medium text-morado hover:underline">Revisar en Permisos →</Link>
             )}
           </li>
         ))}

@@ -105,7 +105,7 @@ export function TarjetaArrastrable({
         }
         router.push(tarjeta.href);
       }}
-      className="absolute inset-0 flex cursor-grab touch-none select-none flex-col overflow-hidden rounded-[22px] border border-linea bg-white shadow-[0_1px_2px_rgba(20,33,61,.06),0_16px_36px_-12px_rgba(20,33,61,.28)] active:cursor-grabbing"
+      className="absolute inset-0 flex cursor-grab touch-none select-none flex-col overflow-hidden rounded-[22px] border border-linea bg-white shadow-[0_1px_2px_rgba(34,29,82,.06),0_16px_36px_-12px_rgba(34,29,82,.28)] active:cursor-grabbing"
     >
       <div className="relative flex h-[92px] shrink-0 flex-col justify-between overflow-hidden px-4 py-3 text-white sm:h-[112px] sm:p-4" style={{ background: color }}>
         <TrazoCircuito className="absolute -right-5 -top-3 opacity-20" />
@@ -129,12 +129,12 @@ export function TarjetaArrastrable({
         </div>
 
         {tarjeta.razones.length > 0 && (
-          <div className="rounded-xl bg-azul-50 px-3 py-2.5">
-            <p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-azul-oscuro">Por qué coinciden</p>
+          <div className="rounded-xl bg-morado-50 px-3 py-2.5">
+            <p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-morado-oscuro">Por qué coinciden</p>
             <ul className="space-y-1 text-[13px] text-tinta">
               {tarjeta.razones.slice(0, 3).map((r) => (
                 <li key={r} className="flex gap-2">
-                  <span aria-hidden="true" className="mt-[5px] size-2 shrink-0 rotate-45 rounded-[2px] border-2 border-azul" />
+                  <span aria-hidden="true" className="mt-[5px] size-2 shrink-0 rotate-45 rounded-[2px] border-2 border-morado" />
                   {r}
                 </li>
               ))}
@@ -160,7 +160,7 @@ export function TarjetaArrastrable({
           <Link
             href={tarjeta.href}
             onClick={(e) => e.stopPropagation()}
-            className="flex shrink-0 items-center gap-1 font-medium text-azul hover:underline"
+            className="flex shrink-0 items-center gap-1 font-medium text-morado hover:underline"
           >
             Detalle <IconoFlecha tam={14} />
           </Link>
@@ -174,7 +174,7 @@ export function TarjetaArrastrable({
       <motion.span aria-hidden="true" style={{ opacity: selloNo }} className="pointer-events-none absolute right-5 top-12 rotate-12 rounded-lg border-[3px] border-peligro bg-white/90 px-2.5 py-1 text-lg font-extrabold tracking-wide text-peligro">
         AHORA NO
       </motion.span>
-      <motion.span aria-hidden="true" style={{ opacity: selloGuardar }} className="pointer-events-none absolute inset-x-0 top-12 mx-auto w-max rounded-lg border-[3px] border-azul bg-white/90 px-2.5 py-1 text-lg font-extrabold tracking-wide text-azul">
+      <motion.span aria-hidden="true" style={{ opacity: selloGuardar }} className="pointer-events-none absolute inset-x-0 top-12 mx-auto w-max rounded-lg border-[3px] border-morado bg-white/90 px-2.5 py-1 text-lg font-extrabold tracking-wide text-morado">
         GUARDAR
       </motion.span>
     </motion.article>

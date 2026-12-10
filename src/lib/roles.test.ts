@@ -22,11 +22,10 @@ describe("enlacesPara", () => {
     expect(rutas("admin")).not.toContain("/proponer");
   });
 
-  it("cada rol tiene exactamente 5 enlaces en la barra del celular y uno destacado", () => {
+  it("cada rol tiene exactamente un enlace destacado y ninguno repetido", () => {
     for (const rol of ["estudiante", "publicador", "admin"] as Rol[]) {
-      const movil = enlacesPara(rol).filter((e) => e.movil);
-      expect(movil).toHaveLength(5);
-      expect(movil.filter((e) => e.destacado)).toHaveLength(1);
+      expect(enlacesPara(rol).filter((e) => e.destacado)).toHaveLength(1);
+      expect(new Set(rutas(rol)).size).toBe(rutas(rol).length);
     }
   });
 });

@@ -261,7 +261,7 @@ export function PilaDescubrir({ tarjetas, postulante }: { tarjetas: Tarjeta[]; p
               aria-pressed={activo}
               onClick={() => setFiltro(f.valor)}
               className={`presionable flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
-                activo ? "border-tinta bg-tinta text-white" : "border-linea bg-white text-tinta hover:border-azul"
+                activo ? "border-tinta bg-tinta text-white" : "border-linea bg-white text-tinta hover:border-morado"
               }`}
             >
               {Icono && <span style={{ color: activo ? "#fff" : VISUAL_TIPO[f.tipos[0]].color }}><Icono tam={15} /></span>}
@@ -284,7 +284,7 @@ export function PilaDescubrir({ tarjetas, postulante }: { tarjetas: Tarjeta[]; p
           <>
             {visibles[2] && <div aria-hidden="true" className="absolute inset-0 translate-y-5 scale-[0.92] rounded-[22px] border border-linea bg-white opacity-60" />}
             {visibles[1] && (
-              <div aria-hidden="true" className="absolute inset-0 translate-y-2.5 scale-[0.96] rounded-[22px] border border-linea bg-white shadow-[0_8px_20px_-12px_rgba(20,33,61,.25)]" />
+              <div aria-hidden="true" className="absolute inset-0 translate-y-2.5 scale-[0.96] rounded-[22px] border border-linea bg-white shadow-[0_8px_20px_-12px_rgba(34,29,82,.25)]" />
             )}
             <TarjetaArrastrable
               key={actual.clave}
@@ -321,7 +321,7 @@ export function PilaDescubrir({ tarjetas, postulante }: { tarjetas: Tarjeta[]; p
           <span className="text-peligro"><IconoX tam={26} /></span>
         </BotonAccion>
         <BotonAccion etiqueta="Guardar" atajo="↑" onClick={() => accionar("guardar", "boton")} deshabilitado={!actual} tam="sm">
-          <span className="text-azul"><IconoGuardar tam={20} /></span>
+          <span className="text-morado"><IconoGuardar tam={20} /></span>
         </BotonAccion>
         <BotonAccion etiqueta="Me interesa" atajo="→" onClick={() => accionar("interes", "boton")} deshabilitado={!actual} tam="lg">
           <IconoCheck tam={30} />
@@ -342,7 +342,7 @@ export function PilaDescubrir({ tarjetas, postulante }: { tarjetas: Tarjeta[]; p
         <div
           key={aviso.id}
           role="status"
-          className="aparecer fixed inset-x-4 bottom-24 z-40 mx-auto flex max-w-md items-center justify-between gap-4 rounded-2xl bg-tinta px-4 py-3 text-sm text-white shadow-[0_12px_30px_-8px_rgba(0,0,0,.45)] lg:bottom-8 lg:left-60"
+          className="aparecer fixed inset-x-4 bottom-6 z-40 mx-auto flex max-w-md items-center justify-between gap-4 rounded-2xl bg-tinta px-4 py-3 text-sm text-white shadow-[0_12px_30px_-8px_rgba(0,0,0,.45)] lg:bottom-8 lg:left-60"
         >
           <span className="line-clamp-2">{aviso.texto}</span>
           {aviso.deshacer && (
@@ -379,14 +379,14 @@ function HojaPostulacion({
       aria-labelledby="titulo-postulacion"
       onCancel={(e) => { e.preventDefault(); alCancelar(); }}
       onClick={(e) => e.target === dialogo.current && alCancelar()}
-      className="subir fixed inset-x-0 bottom-0 top-auto m-0 max-h-[92dvh] w-full max-w-none overflow-y-auto rounded-t-3xl bg-white p-0 text-tinta shadow-[0_-12px_40px_-12px_rgba(20,33,61,.4)] backdrop:bg-tinta/40 sm:inset-0 sm:m-auto sm:max-h-[88dvh] sm:max-w-lg sm:rounded-3xl"
+      className="subir fixed inset-x-0 bottom-0 top-auto m-0 max-h-[92dvh] w-full max-w-none overflow-y-auto rounded-t-3xl bg-white p-0 text-tinta shadow-[0_-12px_40px_-12px_rgba(34,29,82,.4)] backdrop:bg-tinta/40 sm:inset-0 sm:m-auto sm:max-h-[88dvh] sm:max-w-lg sm:rounded-3xl"
     >
       <div className="p-5 sm:p-6">
         <div aria-hidden="true" className="mx-auto mb-4 h-1 w-10 rounded-full bg-linea sm:hidden" />
         <p className="text-xs font-semibold uppercase tracking-wider text-gris">Postularte a</p>
         <h2 id="titulo-postulacion" className="mt-1 text-lg font-bold leading-snug">{tarjeta.titulo}</h2>
         <p className="mb-4 text-sm text-gris">
-          {tarjeta.meta} · <Link href={tarjeta.href} className="font-medium text-azul underline">Ver todos los detalles</Link>
+          {tarjeta.meta} · <Link href={tarjeta.href} className="font-medium text-morado underline">Ver todos los detalles</Link>
         </p>
         <FormularioPostulacion
           oportunidadId={tarjeta.oportunidadId}
@@ -416,14 +416,14 @@ function BotonAccion({
   children: React.ReactNode;
 }) {
   const tamaño = { sm: "size-12", md: "size-[60px]", lg: "size-[70px]" }[tam];
-  const estilo = tam === "lg" ? "bg-azul text-white hover:bg-azul-oscuro" : "border border-linea bg-white hover:border-azul";
+  const estilo = tam === "lg" ? "bg-morado text-white hover:bg-morado-oscuro" : "border border-linea bg-white hover:border-morado";
   return (
     <div className="flex flex-col items-center gap-1.5">
       <button
         onClick={onClick}
         disabled={deshabilitado}
         aria-label={`${etiqueta} (tecla ${atajo})`}
-        className={`presionable grid ${tamaño} place-items-center rounded-full shadow-[0_6px_16px_-6px_rgba(20,33,61,.35)] transition-colors duration-150 disabled:opacity-40 ${estilo}`}
+        className={`presionable grid ${tamaño} place-items-center rounded-full shadow-[0_6px_16px_-6px_rgba(34,29,82,.35)] transition-colors duration-150 disabled:opacity-40 ${estilo}`}
       >
         {children}
       </button>
