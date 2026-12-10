@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/*
+ * Identidad MatchIng. Tonos aproximados del azul y el amarillo de la Javeriana:
+ * para ajustarlos, cambia solo estas variables.
+ */
+:root {
+  color-scheme: light;
+
+  --azul: #2b5da8;
+  --azul-oscuro: #1f4a8a;
+  --azul-50: #eef3fb;
+  --amarillo: #f5b800;
+  --amarillo-50: #fff4cc;
+  --tinta: #14213d; /* texto principal; también el texto sobre amarillo (8,9:1) */
+  --gris: #5b6475;
+  --linea: #e3e7ef;
+  --peligro: #b42318;
+  --exito: #0f7a4f;
+
+  /* Un color por tipo de tarjeta (todos ≥ 5:1 con texto blanco) */
+  --tipo-semillero: #2b5da8;
+  --tipo-proyecto: #0f7a4f;
+  --tipo-equipo: #6b4fa0;
+  --tipo-empresa: #0e7490;
+  --tipo-egresado: #0e7490;
+  --tipo-intercambio: #b45309;
+  --tipo-persona: #be185d;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@theme inline {
+  --color-azul: var(--azul);
+  --color-azul-oscuro: var(--azul-oscuro);
+  --color-azul-50: var(--azul-50);
+  --color-amarillo: var(--amarillo);
+  --color-amarillo-50: var(--amarillo-50);
+  --color-tinta: var(--tinta);
+  --color-gris: var(--gris);
+  --color-linea: var(--linea);
+  --color-peligro: var(--peligro);
+  --color-exito: var(--exito);
+  /* Alias usados por pantallas anteriores */
+  --color-marca: var(--azul);
+  --color-marca-oscuro: var(--azul-oscuro);
+  --color-acento: var(--amarillo);
+
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: #fff;
+  color: var(--tinta);
+  font-family: var(--font-sans);
+}
+
+/* Cuadrícula de plano técnico: solo en fondos, nunca detrás de texto largo. */
+.fondo-plano {
+  background-color: #fff;
+  background-image:
+    linear-gradient(var(--azul-50) 1px, transparent 1px),
+    linear-gradient(90deg, var(--azul-50) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+
+/* Foco visible y con contraste en todo el sitio. */
+:focus-visible {
+  outline: 3px solid var(--amarillo);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--tinta);
+  border-radius: 6px;
+}
+
+/* Respuesta al presionar: cualquier elemento con esta clase. */
+.presionable {
+  transition: transform 150ms var(--ease-out);
+}
+.presionable:active {
+  transform: scale(0.97);
+}
+
+/* Esqueletos de carga */
+.esqueleto {
+  background: linear-gradient(90deg, #eef1f6 0%, #f7f8fb 50%, #eef1f6 100%);
+  background-size: 200% 100%;
+  animation: brillo 1.2s linear infinite;
+  border-radius: 8px;
+}
+@keyframes brillo {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* Entrada suave de vistas y avisos */
+.aparecer {
+  animation: aparecer 220ms var(--ease-out) both;
+}
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esqueleto { animation: none; }
+  .presionable:active { transform: none; }
+  .aparecer { animation: desvanecer 150ms ease both; }
+  @keyframes desvanecer { from { opacity: 0; } to { opacity: 1; } }
+}
+
+/* Cambio de pantalla del onboarding: desplazamiento lateral corto */
+.deslizar {
+  animation: deslizar 250ms var(--ease-in-out) both;
+}
+.subir {
+  animation: subir 240ms var(--ease-out) both;
+}
+@keyframes subir {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes deslizar {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deslizar, .subir { animation: desvanecer 150ms ease both; }
+}
