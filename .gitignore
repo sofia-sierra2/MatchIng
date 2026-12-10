@@ -41,3 +41,6 @@ yarn-error.log*
 next-env.d.ts
 !.env.example
 !.env.nube.example
+
+# configuración local del editor y herramientas
+/.claude/

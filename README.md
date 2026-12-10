@@ -116,6 +116,7 @@ Tres roles con interfaces distintas: **estudiante**, **estudiante con permiso pa
 | `supabase/tests/publicadores.test.sql` | Publicar solo con autorización, postulaciones completas, hojas de vida y propuestas |
 | `supabase/tests/acceso.test.sql` | Dominio institucional, límite de intentos y aislamiento entre usuarios al publicar, solicitar, aceptar y eliminar la cuenta |
 | `supabase/tests/roles.test.sql` | Roles, historial de postulaciones y permisos, moderación y resumen de la administración |
+| `supabase/tests/seguridad.test.sql` | Validación estricta del correo y bloqueo tras 5 códigos equivocados |
 | `docs/roles-y-permisos.md` | **Roles, qué ve cada uno, quién cambia cada estado y demo de dar o quitar permisos** |
 | `docs/marca.md` | **Colores (morado y azul), logo, navegación y cuándo usar cada color** |
 | `pruebas/` | Prueba de punta a punta con dos sesiones reales |
